@@ -1,0 +1,11 @@
+version: '3.8'
+
+services:
+  kali-custom:
+    build: .
+    container_name: kali_custom_environment
+    tty: true
+    stdin_open: true
+    volumes:
+      - ./my_kali_data:/root/data
+    restart: unless-stopped
