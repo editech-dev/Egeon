@@ -6,6 +6,9 @@ services:
     container_name: kali_custom_environment
     tty: true
     stdin_open: true
+    cap_add:
+      - NET_RAW 
+      - NET_ADMIN
     volumes:
       - ./my_kali_data:/root/data
     restart: unless-stopped
