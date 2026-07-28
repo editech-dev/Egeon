@@ -1,0 +1,18 @@
+# Data and volumes
+/my_kali_data/
+*.log
+*.tmp
+
+# Environment and secrets
+.env
+.env.*
+
+# Antigravity / Agent state local overrides if any
+.gemini/
+
+# Keep agents and documentation tracked
+!.agents/
+!AGENTS.md
+!README.md
+!Dockerfile
+!docker-compose.yml
