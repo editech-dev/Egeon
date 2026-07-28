@@ -1,0 +1,44 @@
+# OpenVAS / Greenbone Community Edition (GCE) Orchestration
+
+services:
+  vulnerability-tests:
+    image: greenbone/vulnerability-tests
+    environment:
+      STORAGE_PATH: /var/lib/openvas/22.04/vt-data/nasl
+    volumes:
+      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
+
+  gsa:
+    image: greenbone/gsa:stable
+    restart: on-failure
+    ports:
+      - "9392:80"
+    environment:
+      - GSAD_GMP_PATH=/run/gvmd/gvmd.sock
+    volumes:
+      - gvmd_socket_data:/run/gvmd
+
+  gvmd:
+    image: greenbone/gvmd:stable
+    restart: on-failure
+    volumes:
+      - gvmd_socket_data:/run/gvmd
+      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
+      - psql_data:/var/lib/postgresql/data
+      - gvmd_data:/var/lib/gvm
+
+  openvas-scanner:
+    image: greenbone/openvas-scanner:stable
+    restart: on-failure
+    volumes:
+      - gvmd_socket_data:/run/gvmd
+      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+
+volumes:
+  gvmd_socket_data:
+  vt_data:
+  gvmd_data:
+  psql_data:
