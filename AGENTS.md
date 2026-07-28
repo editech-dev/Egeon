@@ -13,6 +13,7 @@ This repository implements a modular agent framework structured into dedicated s
 ├── AGENTS.md                          # Master documentation & agent instructions
 ├── Dockerfile                         # Container environment equipped with security tools
 ├── docker-compose.yml                 # Orchestration setup for containerized auditing
+├── docker-compose.openvas.yml         # OpenVAS / Greenbone scanner service stack
 ├── .gitignore                         # Configured to track .agents and ignore volume data
 └── .agents/
     ├── agents/                        # Specialized subagent definition prompts
@@ -22,7 +23,11 @@ This repository implements a modular agent framework structured into dedicated s
     │   │   └── agent.md
     │   ├── vulnerability-triage-manager/
     │   │   └── agent.md
-    │   └── siem-log-analyzer/
+    │   ├── siem-log-analyzer/
+    │   │   └── agent.md
+    │   ├── openvas-scanner-manager/
+    │   │   └── agent.md
+    │   └── git-manager/
     │       └── agent.md
     └── skills/                        # Extended technical skills and reference manuals
         ├── container-hardening-auditor/
@@ -31,7 +36,11 @@ This repository implements a modular agent framework structured into dedicated s
         │   └── SKILL.md
         ├── vulnerability-triage-manager/
         │   └── SKILL.md
-        └── siem-log-analyzer/
+        ├── siem-log-analyzer/
+        │   └── SKILL.md
+        ├── openvas-scanner-manager/
+        │   └── SKILL.md
+        └── git-manager/
             └── SKILL.md
 ```
 
@@ -42,22 +51,29 @@ This repository implements a modular agent framework structured into dedicated s
 ### 1. Container Hardening Auditor
 - **Subagent Path**: [.agents/agents/container-hardening-auditor/agent.md](file:///.agents/agents/container-hardening-auditor/agent.md)
 - **Skill Path**: [.agents/skills/container-hardening-auditor/SKILL.md](file:///.agents/skills/container-hardening-auditor/SKILL.md)
-- **Scope**: Audits Dockerfiles, Docker Compose manifests, Linux capabilities, non-root user execution, and container isolation against CIS Docker Benchmarks.
 
 ### 2. CI/CD SAST & SCA Auditor
 - **Subagent Path**: [.agents/agents/cicd-sast-sca-auditor/agent.md](file:///.agents/agents/cicd-sast-sca-auditor/agent.md)
 - **Skill Path**: [.agents/skills/cicd-sast-sca-auditor/SKILL.md](file:///.agents/skills/cicd-sast-sca-auditor/SKILL.md)
-- **Scope**: Performs Static Application Security Testing (SAST) with `semgrep`, Software Composition Analysis (SCA) with `trivy`, and GitHub Actions workflow security checks.
 
 ### 3. Vulnerability Triage Manager
 - **Subagent Path**: [.agents/agents/vulnerability-triage-manager/agent.md](file:///.agents/agents/vulnerability-triage-manager/agent.md)
 - **Skill Path**: [.agents/skills/vulnerability-triage-manager/SKILL.md](file:///.agents/skills/vulnerability-triage-manager/SKILL.md)
-- **Scope**: Classifies and prioritizes vulnerability scan outputs (JSON/SARIF), maps CVSS v3.1/v4.0 scores, filters by CISA KEV / EPSS exploitability, and generates developer remediation roadmaps.
 
 ### 4. SIEM & Security Log Analyzer
 - **Subagent Path**: [.agents/agents/siem-log-analyzer/agent.md](file:///.agents/agents/siem-log-analyzer/agent.md)
 - **Skill Path**: [.agents/skills/siem-log-analyzer/SKILL.md](file:///.agents/skills/siem-log-analyzer/SKILL.md)
-- **Scope**: Parses Linux `auth.log`, `syslog`, container logs, and web access logs to identify brute-force attacks, unauthorized privilege escalation, and anomaly patterns.
+
+### 5. OpenVAS Scanner Manager
+- **Subagent Path**: [.agents/agents/openvas-scanner-manager/agent.md](file:///.agents/agents/openvas-scanner-manager/agent.md)
+- **Skill Path**: [.agents/skills/openvas-scanner-manager/SKILL.md](file:///.agents/skills/openvas-scanner-manager/SKILL.md)
+- **Scope**: Manages OpenVAS / Greenbone vulnerability scans via `gvm-cli`, exports XML findings, and routes CVE data to triage.
+
+### 6. Git Version Control Manager
+- **Subagent Path**: [.agents/agents/git-manager/agent.md](file:///.agents/agents/git-manager/agent.md)
+- **Skill Path**: [.agents/skills/git-manager/SKILL.md](file:///.agents/skills/git-manager/SKILL.md)
+- **Scope**: Manages local git repository state, creating clean, atomic commits grouped strictly by domain responsibility without remote pushing.
+
 
 ---
 
