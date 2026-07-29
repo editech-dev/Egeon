@@ -9,6 +9,6 @@ services:
       - NET_ADMIN
     volumes:
       - ./my_kali_data:/root/data
-      - .:/workspace:ro
+      - .:/workspace
     working_dir: /workspace
     restart: unless-stopped

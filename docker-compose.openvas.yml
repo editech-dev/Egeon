@@ -1,44 +1,27 @@
-# OpenVAS / Greenbone Community Edition (GCE) Orchestration
+# OpenVAS / Greenbone Community Edition (immauss/openvas)
+# Single-container deployment with PostgreSQL, gvmd, gsa, and openvas-scanner
 
 services:
-  vulnerability-tests:
-    image: greenbone/vulnerability-tests
-    environment:
-      STORAGE_PATH: /var/lib/openvas/22.04/vt-data/nasl
-    volumes:
-      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
-
-  gsa:
-    image: greenbone/gsa:stable
-    restart: on-failure
+  openvas:
+    image: immauss/openvas:latest
+    container_name: openvas_gvm
+    restart: unless-stopped
     ports:
-      - "9392:80"
+      - "9392:9392"
     environment:
-      - GSAD_GMP_PATH=/run/gvmd/gvmd.sock
+      - PASSWORD=admin
+      - USERNAME=admin
+      - RELAYHOST=172.16.10.1
+      - SMTPPORT=25
+      - AUTO_UPDATE=YES
     volumes:
-      - gvmd_socket_data:/run/gvmd
-
-  gvmd:
-    image: greenbone/gvmd:stable
-    restart: on-failure
-    volumes:
-      - gvmd_socket_data:/run/gvmd
-      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
-      - psql_data:/var/lib/postgresql/data
-      - gvmd_data:/var/lib/gvm
-
-  openvas-scanner:
-    image: greenbone/openvas-scanner:stable
-    restart: on-failure
-    volumes:
-      - gvmd_socket_data:/run/gvmd
-      - vt_data:/var/lib/openvas/22.04/vt-data/nasl
+      - openvas_data:/data
+      - openvas_var:/var
+      - /run/docker.sock:/var/run/docker.sock
     cap_add:
       - NET_RAW
       - NET_ADMIN
 
 volumes:
-  gvmd_socket_data:
-  vt_data:
-  gvmd_data:
-  psql_data:
+  openvas_data:
+  openvas_var:
