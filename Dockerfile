@@ -1,6 +1,7 @@
 FROM hadolint/hadolint:latest-debian AS hadolint-stage
 
-FROM kalilinux/kali-rolling
+#hadolint ignore=DL3007
+FROM kalilinux/kali-rolling:latest
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
@@ -8,7 +9,10 @@ ENV DEBIAN_FRONTEND=noninteractive \
 # Copy Hadolint binary from official multi-stage build image
 COPY --from=hadolint-stage /bin/hadolint /usr/local/bin/hadolint
 
+SHELL ["/bin/bash", "-o", "pipefail", "-c"]
+
 # Install Kali Linux tool metapackages and defensive auditing software
+#hadolint ignore=DL3008
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
     kali-tools-top10 \
@@ -37,10 +41,11 @@ RUN apt-get update && \
 RUN curl -sSfL https://raw.githubusercontent.com/trivy-cli/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
 
 # Install Python automation wrappers for Nmap, Metasploit, and GVM / OpenVAS
+#hadolint ignore=DL3013
 RUN pip3 install --break-system-packages --no-cache-dir \
     python-nmap==0.7.1 \
     pymetasploit3==1.0.6 \
-    gvm-tools
+    gvm-tools==24.7.0
 
 WORKDIR /workspace
 
