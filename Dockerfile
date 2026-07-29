@@ -30,7 +30,7 @@ RUN apt-get update && \
     apksigner \
     zipalign \
     libimobiledevice-utils \
-    libimobiledevice6 \
+    libimobiledevice-1.0-6 \
     usbmuxd \
     libplist-utils \
     radare2 \
