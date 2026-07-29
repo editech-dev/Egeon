@@ -11,9 +11,9 @@ This repository implements a modular agent framework structured into dedicated s
 ```
 .
 ├── AGENTS.md                          # Master documentation & agent instructions
-├── Dockerfile                         # Container environment equipped with security tools
-├── docker-compose.yml                 # Orchestration setup for containerized auditing
-├── docker-compose.openvas.yml         # OpenVAS / Greenbone scanner service stack
+├── agents.md                          # Alias reference to AGENTS.md
+├── Dockerfile                         # Container environment equipped with security toolset
+├── docker-compose.yml                 # Unified orchestration setup (kali-custom + openvas_gvm)
 ├── .gitignore                         # Configured to track .agents and ignore volume data
 └── .agents/
     ├── agents/                        # Specialized subagent definition prompts
@@ -92,38 +92,33 @@ This repository implements a modular agent framework structured into dedicated s
 - **Skill Path**: [.agents/skills/git-manager/SKILL.md](file:///.agents/skills/git-manager/SKILL.md)
 - **Scope**: Manages local git repository state, creating clean, atomic commits grouped strictly by domain responsibility without remote pushing.
 
-
 ---
 
 ## Container Execution Environment
 
-The provided `Dockerfile` and `docker-compose.yml` pre-install defensive security auditing tools including:
-- **`trivy`**: Dependency vulnerability & container configuration scanning
-- **`hadolint`**: Dockerfile linting and best practice verification
-- **`lynis`**: Linux system auditing and compliance checking
-- **`rkhunter` / `chkrootkit`**: Host rootkit inspection
-- **`jq` / `yq`**: Log and structured JSON/YAML manipulation
-
-The container also includes offensive security tools from `kali-linux-headless`:
-- **`nmap`**: Network reconnaissance, port scanning, service/OS detection
-- **`metasploit-framework`**: Exploitation, payload generation, post-exploitation
-- **`python-nmap`**: Python wrapper for Nmap automation and XML parsing
-- **`pymetasploit3`**: Python RPC client for Metasploit Framework
+The provided `Dockerfile` and unified `docker-compose.yml` pre-install defensive security auditing and offensive pentesting tools including:
+- **`kali-tools-top10` / `vulnerability` / `web` / `defensive`**: Official Kali Linux metapackages for comprehensive coverage.
+- **`trivy`**: Dependency vulnerability & container configuration scanning.
+- **`hadolint`**: Multi-stage Dockerfile linting and best practice verification.
+- **`lynis`**: Linux system auditing and compliance checking.
+- **`rkhunter` / `chkrootkit`**: Host rootkit inspection.
+- **`gvm-tools`**: Python API & CLI interface for Greenbone OpenVAS management.
+- **`jq` / `yq`**: Log and structured JSON/YAML manipulation.
 
 ### Running Audits via Docker
 
 ```bash
-# Build the container environment
-docker-compose build
+# Build and bring up the unified environment (kali-custom + openvas_gvm)
+docker compose up -d --build
 
-# Run an interactive auditing session
-docker-compose run --rm kali-custom
+# Run an interactive auditing session in Kali Linux
+docker compose exec kali-custom /bin/bash
 
 # Run Dockerfile linting inside container
-docker-compose run --rm kali-custom bring-up hadolint /workspace/Dockerfile
+docker compose exec kali-custom hadolint /workspace/Dockerfile
 
 # Run dependency vulnerability scan inside container
-docker-compose run --rm kali-custom trivy fs /workspace
+docker compose exec kali-custom trivy fs /workspace
 ```
 
 ---

@@ -1,15 +1,27 @@
+FROM hadolint/hadolint:latest-debian AS hadolint-stage
+
 FROM kalilinux/kali-rolling
 
-ENV DEBIAN_FRONTEND=noninteractive
+ENV DEBIAN_FRONTEND=noninteractive \
+    LANG=C.UTF-8
 
+# Copy Hadolint binary from official multi-stage build image
+COPY --from=hadolint-stage /bin/hadolint /usr/local/bin/hadolint
+
+# Install Kali Linux tool metapackages and defensive auditing software
 RUN apt-get update && \
     apt-get install -y --no-install-recommends \
-    kali-linux-headless \
-    adb \
-    hping3 \
+    kali-tools-top10 \
+    kali-tools-vulnerability \
+    kali-tools-web \
+    kali-tools-defensive \
     lynis \
     rkhunter \
     chkrootkit \
+    hping3 \
+    adb \
+    net-tools \
+    iputils-ping \
     jq \
     yq \
     git \
@@ -21,18 +33,15 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Install Hadolint & Trivy for defensive container security auditing
-RUN curl -sSfL https://raw.githubusercontent.com/trivy-cli/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin && \
-    curl -sSfL https://github.com/hadolint/hadolint/releases/latest/download/hadolint-Linux-x86_64 -o /usr/local/bin/hadolint && \
-    chmod +x /usr/local/bin/hadolint
+# Install Trivy vulnerability & container scanner
+RUN curl -sSfL https://raw.githubusercontent.com/trivy-cli/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
 
-# Python wrappers for nmap automation and Metasploit RPC interaction
-RUN pip3 install --break-system-packages \
+# Install Python automation wrappers for Nmap, Metasploit, and GVM / OpenVAS
+RUN pip3 install --break-system-packages --no-cache-dir \
     python-nmap==0.7.1 \
     pymetasploit3==1.0.6 \
     gvm-tools
 
-# Initialize Metasploit database (msfdb) for workspace-based engagements
-RUN msfdb init --component database
+WORKDIR /workspace
 
-CMD ["/bin/bash"]
+CMD ["/bin/bash"]

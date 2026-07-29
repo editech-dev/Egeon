@@ -5,10 +5,47 @@ services:
     tty: true
     stdin_open: true
     cap_add:
-      - NET_RAW 
+      - NET_RAW
       - NET_ADMIN
     volumes:
       - ./my_kali_data:/root/data
       - .:/workspace
+      - ./reports:/workspace/reports
+      - ./evidence:/workspace/evidence
+      - ./recon:/workspace/recon
+      - ./triage:/workspace/triage
     working_dir: /workspace
-    restart: unless-stopped
+    networks:
+      - security-net
+    restart: unless-stopped
+
+  openvas:
+    image: immauss/openvas:latest
+    container_name: openvas_gvm
+    restart: unless-stopped
+    ports:
+      - "9392:9392"
+    environment:
+      - PASSWORD=admin
+      - USERNAME=admin
+      - RELAYHOST=172.16.10.1
+      - SMTPPORT=25
+      - AUTO_UPDATE=YES
+    volumes:
+      - openvas_data:/data
+      - openvas_var:/var
+      - /run/docker.sock:/var/run/docker.sock
+      - ./reports:/reports
+    cap_add:
+      - NET_RAW
+      - NET_ADMIN
+    networks:
+      - security-net
+
+networks:
+  security-net:
+    driver: bridge
+
+volumes:
+  openvas_data:
+  openvas_var:
