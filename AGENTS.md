@@ -27,6 +27,10 @@ This repository implements a modular agent framework structured into dedicated s
     │   │   └── agent.md
     │   ├── openvas-scanner-manager/
     │   │   └── agent.md
+    │   ├── nmap-scanner/
+    │   │   └── agent.md
+    │   ├── metasploit-exploiter/
+    │   │   └── agent.md
     │   └── git-manager/
     │       └── agent.md
     └── skills/                        # Extended technical skills and reference manuals
@@ -39,6 +43,10 @@ This repository implements a modular agent framework structured into dedicated s
         ├── siem-log-analyzer/
         │   └── SKILL.md
         ├── openvas-scanner-manager/
+        │   └── SKILL.md
+        ├── nmap-scanner/
+        │   └── SKILL.md
+        ├── metasploit-framework/
         │   └── SKILL.md
         └── git-manager/
             └── SKILL.md
@@ -69,7 +77,17 @@ This repository implements a modular agent framework structured into dedicated s
 - **Skill Path**: [.agents/skills/openvas-scanner-manager/SKILL.md](file:///.agents/skills/openvas-scanner-manager/SKILL.md)
 - **Scope**: Manages OpenVAS / Greenbone vulnerability scans via `gvm-cli`, exports XML findings, and routes CVE data to triage.
 
-### 6. Git Version Control Manager
+### 6. Nmap Scanner
+- **Subagent Path**: [.agents/agents/nmap-scanner/agent.md](file:///.agents/agents/nmap-scanner/agent.md)
+- **Skill Path**: [.agents/skills/nmap-scanner/SKILL.md](file:///.agents/skills/nmap-scanner/SKILL.md)
+- **Scope**: Network reconnaissance, port scanning, service/OS detection, and NSE vulnerability scripting via Nmap. Discovers live hosts, enumerates services, and routes CVE findings to triage and exploitation agents.
+
+### 7. Metasploit Exploiter
+- **Subagent Path**: [.agents/agents/metasploit-exploiter/agent.md](file:///.agents/agents/metasploit-exploiter/agent.md)
+- **Skill Path**: [.agents/skills/metasploit-framework/SKILL.md](file:///.agents/skills/metasploit-framework/SKILL.md)
+- **Scope**: Vulnerability exploitation, payload generation with msfvenom, Meterpreter post-exploitation, session management, network pivoting, and evidence collection via Metasploit Framework RPC and CLI.
+
+### 8. Git Version Control Manager
 - **Subagent Path**: [.agents/agents/git-manager/agent.md](file:///.agents/agents/git-manager/agent.md)
 - **Skill Path**: [.agents/skills/git-manager/SKILL.md](file:///.agents/skills/git-manager/SKILL.md)
 - **Scope**: Manages local git repository state, creating clean, atomic commits grouped strictly by domain responsibility without remote pushing.
@@ -85,6 +103,12 @@ The provided `Dockerfile` and `docker-compose.yml` pre-install defensive securit
 - **`lynis`**: Linux system auditing and compliance checking
 - **`rkhunter` / `chkrootkit`**: Host rootkit inspection
 - **`jq` / `yq`**: Log and structured JSON/YAML manipulation
+
+The container also includes offensive security tools from `kali-linux-headless`:
+- **`nmap`**: Network reconnaissance, port scanning, service/OS detection
+- **`metasploit-framework`**: Exploitation, payload generation, post-exploitation
+- **`python-nmap`**: Python wrapper for Nmap automation and XML parsing
+- **`pymetasploit3`**: Python RPC client for Metasploit Framework
 
 ### Running Audits via Docker
 
