@@ -2,7 +2,7 @@
 
 Este repositorio contiene un entorno integral de seguridad defensiva, bastionado y pruebas de penetración containerizado sobre **Kali Linux** y **Greenbone OpenVAS Community Edition**, impulsado por un sistema modular de **Agentes de IA y Skills** (`AGENTS.md` y `.agents/`).
 
-Está diseñado para automatizar auditorías de configuración, endurecimiento de contenedores (Container Hardening), análisis estático de código y dependencias (SAST/SCA), gestión de vulnerabilidades con OpenVAS, reconocimiento con Nmap, explotación controlada con Metasploit, y análisis de logs (SIEM/Log Analysis).
+Está diseñado para automatizar auditorías de configuración, endurecimiento de contenedores (Container Hardening), análisis estático de código y dependencias (SAST/SCA), gestión de vulnerabilidades con OpenVAS, reconocimiento con Nmap, explotación controlada con Metasploit, auditoría de dispositivos móviles (Android & iOS/iPhone), y análisis de logs (SIEM/Log Analysis).
 
 ---
 
@@ -14,7 +14,7 @@ El laboratorio utiliza una arquitectura unificada de 8 subagentes especializados
 .
 ├── AGENTS.md                          # Documentación maestra y reglas de los agentes
 ├── agents.md                          # Referencia alias a AGENTS.md
-├── Dockerfile                         # Entorno Kali robutescido (Build multietapa, kali-tools-*)
+├── Dockerfile                         # Entorno Kali robutescido (Build multietapa, kali-tools-*, mobile)
 ├── docker-compose.yml                 # Orquestación unificada (kali-custom + openvas_gvm)
 ├── .gitignore                         # Control de versiones (incluye .agents, excluye volúmenes)
 └── .agents/
@@ -40,15 +40,19 @@ El laboratorio utiliza una arquitectura unificada de 8 subagentes especializados
 
 ---
 
-## 🛠️ Herramientas Integradas (Metapaquetes de Kali Linux + Auditoría)
+## 🛠️ Herramientas Integradas (Metapaquetes + Auditoría Móvil Android/iOS)
 
-La imagen de Docker `kali-custom` incluye una selección robusta de metapaquetes oficiales de Kali Linux y herramientas de auditoría defensiva preinstaladas:
+La imagen de Docker `kali-custom` incluye una selección robusta de metapaquetes oficiales de Kali Linux y herramientas de auditoría defensiva y móvil preinstaladas:
 
 ### Metapaquetes Oficiales de Kali:
 - **`kali-tools-top10`**: Nmap, Metasploit Framework, John the Ripper, Hashcat, SQLMap, Hydra, Wireshark/Tshark, Aircrack-ng, Responder.
 - **`kali-tools-vulnerability`**: Nikto, Commix, Unix-privesc-check, etc.
 - **`kali-tools-web`**: Gobuster, FFuf, Nikto, SQLMap, WPScan, Dirb.
-- **`kali-tools-defensive`**: Utilidades avanzadas de auditoría y análisis forense.
+
+### Suite de Auditoría Móvil (Android & iOS / iPhone):
+- **Android**: `adb`, `fastboot`, `apktool`, `dex2jar`, `jadx`, `apksigner`, `zipalign`.
+- **iOS / iPhone**: `libimobiledevice-utils` (`ideviceinfo`, `idevicesyslog`, `idevicepair`, `ideviceinstaller`), `libimobiledevice6`, `usbmuxd`, `libplist-utils` (`plistutil`), `radare2`.
+- **Instrumentación Dinámica Móvil**: `frida-tools`, `objection`.
 
 ### Auditoría Defensiva y Automatización:
 - **`trivy`**: Análisis de vulnerabilidades en dependencias (SCA) y escaneo de configuración de contenedores (Misconfiguration/IaC).
@@ -102,8 +106,11 @@ docker compose exec kali-custom hadolint /workspace/Dockerfile
 # Escaneo de vulnerabilidades en el espacio de trabajo con Trivy
 docker compose exec kali-custom trivy fs /workspace
 
-# Escaneo de red interno hacia la suite OpenVAS
-docker compose exec kali-custom nmap -sV openvas
+# Auditoría Móvil Android & iOS
+docker compose exec kali-custom adb version
+docker compose exec kali-custom ideviceinfo --help
+docker compose exec kali-custom apktool --version
+docker compose exec kali-custom objection --help
 
 # Automatización de escaneo OpenVAS desde Kali con gvm-tools
 docker compose exec kali-custom gvm-cli --gmp-username admin --gmp-password admin tls --hostname openvas -c "<get_version/>"
