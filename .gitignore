@@ -12,6 +12,8 @@
 
 # Keep agents and documentation tracked
 !.agents/
+!.opencode/
+!opencode.json
 !AGENTS.md
 !README.md
 !Dockerfile

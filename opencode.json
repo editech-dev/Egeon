@@ -1,0 +1,67 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+
+  "instructions": ["AGENTS.md"],
+
+  "skills": {
+    "paths": [".agents/skills"]
+  },
+
+  "agent": {
+    "nmap-scanner": {
+      "description": "Network reconnaissance — port scanning, service/OS detection, NSE vulnerability scripts.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/nmap-scanner/agent.md}"
+    },
+    "metasploit-exploiter": {
+      "description": "Vulnerability exploitation, payload generation, post-exploitation, session management via Metasploit.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/metasploit-exploiter/agent.md}"
+    },
+    "container-hardening-auditor": {
+      "description": "Audit Dockerfiles, docker-compose manifests, container runtime configs for CIS compliance.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/container-hardening-auditor/agent.md}"
+    },
+    "cicd-sast-sca-auditor": {
+      "description": "SAST, SCA, SBOM generation, and CI/CD pipeline security auditing.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/cicd-sast-sca-auditor/agent.md}"
+    },
+    "vulnerability-triage-manager": {
+      "description": "Classify, score (CVSS), prioritize vulnerability reports, generate remediation roadmaps.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/vulnerability-triage-manager/agent.md}"
+    },
+    "siem-log-analyzer": {
+      "description": "Security log analysis, anomaly detection, incident triage — auth/web/docker logs.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/siem-log-analyzer/agent.md}"
+    },
+    "openvas-scanner-manager": {
+      "description": "Orchestrate OpenVAS/Greenbone scans via gvm-cli, parse XML CVE reports.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/openvas-scanner-manager/agent.md}"
+    },
+    "git-manager": {
+      "description": "Atomic git commits grouped by domain, conventional commit format, no remote push.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/git-manager/agent.md}"
+    }
+  },
+
+  "mcp": {
+    "metasploit": {
+      "type": "local",
+      "command": ["python3", "-m", "metasploit_mcp"],
+      "enabled": false,
+      "timeout": 120000
+    },
+    "nmap": {
+      "type": "local",
+      "command": ["npx", "-y", "@ebowwa/mcp-nmap"],
+      "enabled": false,
+      "timeout": 300000
+    }
+  }
+}
