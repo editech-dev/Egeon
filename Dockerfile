@@ -1,13 +1,17 @@
 FROM hadolint/hadolint:latest-debian AS hadolint-stage
 
 #hadolint ignore=DL3007
+FROM aquasec/trivy:latest AS trivy-stage
+
+#hadolint ignore=DL3007
 FROM kalilinux/kali-rolling:latest
 
 ENV DEBIAN_FRONTEND=noninteractive \
     LANG=C.UTF-8
 
-# Copy Hadolint binary from official multi-stage build image
+# Copy Hadolint and Trivy binaries from official multi-stage build images
 COPY --from=hadolint-stage /bin/hadolint /usr/local/bin/hadolint
+COPY --from=trivy-stage /usr/local/bin/trivy /usr/local/bin/trivy
 
 SHELL ["/bin/bash", "-o", "pipefail", "-c"]
 
@@ -46,9 +50,6 @@ RUN apt-get update && \
     && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
-
-# Install Trivy vulnerability & container scanner
-RUN curl -sSfL https://raw.githubusercontent.com/trivy-cli/trivy/main/contrib/install.sh | sh -s -- -b /usr/local/bin
 
 # Install Python automation wrappers and mobile dynamic analysis frameworks (Frida & Objection)
 #hadolint ignore=DL3013
