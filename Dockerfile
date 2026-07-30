@@ -57,8 +57,9 @@ RUN apt-get update && \
     rm -rf /var/lib/apt/lists/*
 
 # Install Python automation wrappers and mobile dynamic analysis frameworks (Frida & Objection)
+# Use --ignore-installed to prevent pip from failing on Debian-provided packages without RECORD files (e.g. python3-click)
 #hadolint ignore=DL3013
-RUN pip3 install --break-system-packages --no-cache-dir \
+RUN pip3 install --break-system-packages --ignore-installed --no-cache-dir \
     python-nmap==0.7.1 \
     pymetasploit3==1.0.6 \
     frida-tools \
