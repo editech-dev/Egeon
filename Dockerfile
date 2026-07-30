@@ -38,6 +38,10 @@ RUN apt-get update && \
     usbmuxd \
     libplist-utils \
     radare2 \
+    gvm-tools \
+    frida-tools \
+    objection \
+    python3-nmap \
     net-tools \
     iputils-ping \
     jq \
@@ -51,14 +55,10 @@ RUN apt-get update && \
     apt-get clean && \
     rm -rf /var/lib/apt/lists/*
 
-# Install Python automation wrappers and mobile dynamic analysis frameworks (Frida & Objection)
+# Install lightweight Python Metasploit RPC wrapper
 #hadolint ignore=DL3013
 RUN pip3 install --break-system-packages --no-cache-dir \
-    python-nmap==0.7.1 \
-    pymetasploit3==1.0.6 \
-    gvm-tools==24.7.0 \
-    frida-tools \
-    objection
+    pymetasploit3==1.0.6
 
 WORKDIR /workspace
 
