@@ -11,42 +11,42 @@
     "nmap-scanner": {
       "description": "Network reconnaissance — port scanning, service/OS detection, NSE vulnerability scripts.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/nmap-scanner/agent.md}"
+      "prompt": "{file:.agents/agents/nmap-scanner.md}"
     },
     "metasploit-exploiter": {
       "description": "Vulnerability exploitation, payload generation, post-exploitation, session management via Metasploit.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/metasploit-exploiter/agent.md}"
+      "prompt": "{file:.agents/agents/metasploit-exploiter.md}"
     },
     "container-hardening-auditor": {
       "description": "Audit Dockerfiles, docker-compose manifests, container runtime configs for CIS compliance.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/container-hardening-auditor/agent.md}"
+      "prompt": "{file:.agents/agents/container-hardening-auditor.md}"
     },
     "cicd-sast-sca-auditor": {
       "description": "SAST, SCA, SBOM generation, and CI/CD pipeline security auditing.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/cicd-sast-sca-auditor/agent.md}"
+      "prompt": "{file:.agents/agents/cicd-sast-sca-auditor.md}"
     },
     "vulnerability-triage-manager": {
       "description": "Classify, score (CVSS), prioritize vulnerability reports, generate remediation roadmaps.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/vulnerability-triage-manager/agent.md}"
+      "prompt": "{file:.agents/agents/vulnerability-triage-manager.md}"
     },
     "siem-log-analyzer": {
       "description": "Security log analysis, anomaly detection, incident triage — auth/web/docker logs.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/siem-log-analyzer/agent.md}"
+      "prompt": "{file:.agents/agents/siem-log-analyzer.md}"
     },
     "openvas-scanner-manager": {
       "description": "Orchestrate OpenVAS/Greenbone scans via gvm-cli, parse XML CVE reports.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/openvas-scanner-manager/agent.md}"
+      "prompt": "{file:.agents/agents/openvas-scanner-manager.md}"
     },
     "git-manager": {
       "description": "Atomic git commits grouped by domain, conventional commit format, no remote push.",
       "mode": "subagent",
-      "prompt": "{file:.agents/agents/git-manager/agent.md}"
+      "prompt": "{file:.agents/agents/git-manager.md}"
     }
   },
 
