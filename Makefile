@@ -1,0 +1,52 @@
+# ============================================================
+# kali-docker-pentest-lab — Interfaz única de operaciones
+# Uso: make <target>  |  make help
+# ============================================================
+
+.DEFAULT_GOAL := help
+COMPOSE      := docker compose
+SCAN_SERVICE := openvas
+SCAN_CNAME   := openvas_gvm
+
+.PHONY: help up down shell scan-up scan-down sync-feed audit lint smoke-test clean-cache status
+
+help: ## Muestra los targets disponibles
+	@echo "Uso: make <target>"
+	@echo ""
+	@grep -E '^[a-zA-Z_-]+:.*?## ' $(MAKEFILE_LIST) | awk 'BEGIN {FS = ":.*?## "}; {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}'
+
+up: ## Levanta el entorno Kali (servicio por defecto)
+	$(COMPOSE) up -d
+
+down: ## Detiene y elimina los contenedores del proyecto
+	$(COMPOSE) down
+
+shell: ## Abre shell interactivo en el entorno Kali
+	$(COMPOSE) exec kali-custom /bin/bash
+
+scan-up: ## Levanta OpenVAS bajo demanda (perfil scanner)
+	$(COMPOSE) --profile scanner up -d $(SCAN_SERVICE)
+	@echo "GUI disponible en https://localhost:9392"
+
+scan-down: ## Detiene y elimina OpenVAS (el volumen persiste)
+	$(COMPOSE) --profile scanner rm -sf $(SCAN_SERVICE)
+
+sync-feed: ## Sincroniza manualmente el feed NVT de Greenbone (requiere scan-up)
+	docker exec $(SCAN_CNAME) greenbone-feed-sync || echo "ERROR: OpenVAS no está levantado. Ejecuta: make scan-up"
+
+audit: ## Ejecuta la auditoría mensual de recursos (solo lectura)
+	./scripts/docker-audit.sh
+
+lint: ## Lint del Dockerfile con hadolint (contenedor efímero)
+	$(COMPOSE) run --rm --no-deps kali-custom hadolint /workspace/Dockerfile
+
+smoke-test: ## Verifica que las herramientas existen en el contenedor activo
+	./scripts/smoke-test.sh
+
+clean-cache: ## Limpia el build cache de Docker (recuperable, seguro)
+	docker builder prune -af
+
+status: ## Estado de contenedores y recursos del proyecto
+	$(COMPOSE) ps -a
+	@echo ""
+	docker system df | sed -n '1,2p'
