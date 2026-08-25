@@ -8,7 +8,7 @@ COMPOSE      := docker compose
 SCAN_SERVICE := openvas
 SCAN_CNAME   := openvas_gvm
 
-.PHONY: help up down shell scan-up scan-down sync-feed audit lint smoke-test clean-cache status
+.PHONY: help up down shell scan-up scan-down sync-feed audit lint smoke-test check-agents clean-cache status
 
 help: ## Muestra los targets disponibles
 	@echo "Uso: make <target>"
@@ -42,6 +42,9 @@ lint: ## Lint del Dockerfile con hadolint (contenedor efímero)
 
 smoke-test: ## Verifica que las herramientas existen en el contenedor activo
 	./scripts/smoke-test.sh
+
+check-agents: ## Valida wiring de agentes/skills contra los 4 harnesses
+	./scripts/check-agents.sh
 
 clean-cache: ## Limpia el build cache de Docker (recuperable, seguro)
 	docker builder prune -af
