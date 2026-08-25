@@ -47,6 +47,7 @@ AGENTS.md constitution and the skills manuals:
 | `agents-wiring.md` | `.agents/**/*.md` |
 | `docs-style.md` | root/docs/reports markdown |
 | `git-discipline.md` | description-triggered (no globs by design) |
+| `mcp-wiring.md` | `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml` |
 
 Per-harness behavior:
 
@@ -56,6 +57,24 @@ Per-harness behavior:
 
 Content boundary: rules contain ONLY domain constraints not present elsewhere;
 universal guardrails remain exclusively in AGENTS.md.
+
+---
+
+## MCP subsystem (Model Context Protocol)
+
+Security tool servers run containerized under the compose profile `mcp`
+(on-demand: `make mcp-up`), exposing SSE on `127.0.0.1:8001–8005`. The canonical
+registry lives in [`docs/MCP.md`](MCP.md); `make check-mcp` enforces consistency.
+
+| Harness | Config file | Off-state behavior |
+|---|---|---|
+| OpenCode | `opencode.json` → `mcp.*` (`enabled:false`) | Fully off until user enables |
+| Claude Code | `.mcp.json` (project scope) | Unreachable = inert; one-time approval prompt per server on first session |
+| Antigravity | `.agents/mcp_config.json` | Unreachable = inert |
+| Codex | `.codex/config.toml` → `[mcp_servers.*]` | Loaded only when repo trusted; unreachable = inert |
+
+Verification per harness once active: `/mcp` (Claude Code), `opencode mcp list`,
+`agy` MCP panel, `codex status`.
 
 ---
 

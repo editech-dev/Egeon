@@ -25,6 +25,7 @@ When a task matches a specialized domain, delegate via the Task tool
 | Nmap recon/NSE | `.agents/agents/nmap-scanner.md` | `.agents/skills/nmap-scanner/SKILL.md` |
 | Metasploit exploitation | `.agents/agents/metasploit-exploiter.md` | `.agents/skills/metasploit-framework/SKILL.md` |
 | Atomic git commits | `.agents/agents/git-manager.md` | `.agents/skills/git-manager/SKILL.md` |
+| Web app scanning (nuclei/sqlmap/ffuf/Burp) | `.agents/agents/web-app-scanner.md` | `.agents/skills/web-app-scanner/SKILL.md` |
 
 For simple or single-domain questions, answer directly after reading the
 relevant files yourself instead of spawning a subagent.
@@ -42,6 +43,7 @@ a rule's `globs:`, read that rule first and treat it as binding:
 | `.agents/rules/agents-wiring.md` | anything under `.agents/**` |
 | `.agents/rules/docs-style.md` | root/docs/reports markdown |
 | `.agents/rules/git-discipline.md` | any commit work (description-triggered) |
+| `.agents/rules/mcp-wiring.md` | `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml` |
 
 ### Operational reminders
 

@@ -34,7 +34,7 @@ El workspace completo del repo está montado en `/workspace` dentro del contened
 
 ---
 
-## 3. Escaneo con OpenVAS (bajo demanda)
+## 3. Escaneo con OpenVAS y servidores MCP (bajo demanda)
 
 OpenVAS **no arranca por defecto** (perfil `scanner`) y tiene el auto-update del feed **desactivado** (`AUTO_UPDATE=NO`). Esto es deliberado para evitar crecimiento anómalo de disco.
 
@@ -46,6 +46,19 @@ make scan-up     # Arranca openvas_gvm
 make sync-feed   # Sincronización manual posterior del feed (solo si se necesita)
 make scan-down   # Detiene y elimina el contenedor (el volumen persiste)
 ```
+
+### Servidores MCP (capa agéntica, perfil `mcp`)
+
+Los servidores MCP corren contenedorizados exponiendo SSE en `127.0.0.1` — nunca arrancan solos:
+
+```bash
+make mcp-up      # Levanta nmap/metasploit/openvas/semgrep MCP (:8001-8005)
+make mcp-down    # Los detiene
+make check-mcp   # Valida consistencia del wiring en los 4 harnesses
+```
+
+Registro canónico y prerequisitos por servidor → [docs/MCP.md](MCP.md).
+Verificación por harness una vez activos: `/mcp` (Claude Code), `opencode mcp list`, `codex status`.
 
 Consulta desde Kali hacia OpenVAS vía GMP/TLS:
 

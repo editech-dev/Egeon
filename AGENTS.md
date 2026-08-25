@@ -55,26 +55,21 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 ├── .dockerignore              # Minimal build context
 ├── .env.example               # Credential template (.env is git-ignored)
 ├── opencode.json              # OpenCode harness config (references canonical agent files)
+├── .mcp.json                  # Claude Code project MCP servers (SSE, gated by compose profile)
 ├── docs/
 │   ├── RUNBOOK.md             # Operational runbook (lifecycle, hygiene, recovery)
-│   └── INTEGRATIONS.md        # Multi-harness compatibility matrix & verification guide
+│   ├── INTEGRATIONS.md        # Multi-harness compatibility matrix & verification guide
+│   └── MCP.md                 # Canonical MCP server registry (ports, status, sources)
 ├── scripts/
 │   ├── docker-audit.sh        # Monthly read-only resource audit
 │   ├── smoke-test.sh          # Validates 28 critical tools inside the container
-│   └── check-agents.sh        # Validates agent/skill wiring across harnesses
+│   ├── check-agents.sh        # Validates agent/skill/rules wiring across harnesses
+│   └── check-mcp.sh           # Validates MCP wiring consistency across the 4 harnesses
 ├── reports/                   # Dated audits and reports (see reports/README.md)
 └── .agents/                   # SINGLE SOURCE OF TRUTH for agents & skills
-    ├── agents/                # Flat subagent prompts (<name>.md) ×8
-    │   ├── container-hardening-auditor.md
-    │   ├── cicd-sast-sca-auditor.md
-    │   ├── vulnerability-triage-manager.md
-    │   ├── siem-log-analyzer.md
-    │   ├── openvas-scanner-manager.md
-    │   ├── nmap-scanner.md
-    │   ├── metasploit-exploiter.md
-    │   └── git-manager.md
-    ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×8
-    └── rules/                 # Conditional domain constraints (<topic>.md) ×6, globs-triggered
+    ├── agents/                # Flat subagent prompts (<name>.md) ×9
+    ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×9
+    └── rules/                 # Conditional domain constraints (<topic>.md) ×7, globs-triggered
 ```
 
 ---
@@ -88,6 +83,7 @@ This repository is a **single-source-of-truth** setup: agents and skills live on
 | Instructions | `opencode.json` → `instructions` | Native (`AGENTS.md`, v1.20.3+) | **Native** (Codex pioneered the standard) | `CLAUDE.md` imports `@AGENTS.md` |
 | Skills `.agents/skills/*/SKILL.md` | Auto-discovered | Auto-discovered | Auto-discovered (same documented layout) | Read on demand via registry |
 | Rules `.agents/rules/*.md` | Loaded via `instructions` glob | Auto-discovered (native rules dir) | Read on demand (shared registry in this file) | Read on demand (registry in CLAUDE.md) |
+| MCP `.mcp.json` / `.agents/mcp_config.json` / `.codex/config.toml` / `opencode.json:mcp` | `mcp:` section (`enabled:false` gate) | Native project config | `[mcp_servers.*]` TOML (trust-gated) | Project scope file |
 | Agents `.agents/agents/<name>.md` | `opencode.json` `{file:...}` refs | Auto-discovered flat files (`agy --agent <name>`) | Registry pattern (shared below) | Registry pattern (see CLAUDE.md) |
 
 ### Shared delegation pattern (Claude Code & Codex)
@@ -119,6 +115,7 @@ executing domain checks.
 | 6 | Nmap Scanner | [.agents/agents/nmap-scanner.md](.agents/agents/nmap-scanner.md) | [.agents/skills/nmap-scanner/SKILL.md](.agents/skills/nmap-scanner/SKILL.md) | Recon, port/service/OS detection, NSE scripting |
 | 7 | Metasploit Exploiter | [.agents/agents/metasploit-exploiter.md](.agents/agents/metasploit-exploiter.md) | [.agents/skills/metasploit-framework/SKILL.md](.agents/skills/metasploit-framework/SKILL.md) | Exploitation, msfvenom payloads, Meterpreter, pivoting |
 | 8 | Git Version Control Manager | [.agents/agents/git-manager.md](.agents/agents/git-manager.md) | [.agents/skills/git-manager/SKILL.md](.agents/skills/git-manager/SKILL.md) | Atomic conventional commits grouped by domain, no push |
+| 9 | Web Application Scanner | [.agents/agents/web-app-scanner.md](.agents/agents/web-app-scanner.md) | [.agents/skills/web-app-scanner/SKILL.md](.agents/skills/web-app-scanner/SKILL.md) | Nuclei/sqlmap/ffuf/Burp web assessments via MCP tools or CLI fallbacks |
 
 ---
 

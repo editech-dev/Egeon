@@ -45,18 +45,21 @@ make scan-down         # lo detiene (el volumen persiste)
 ├── .dockerignore              # Contexto de build mínimo
 ├── .env.example               # Plantilla de credenciales (.env va ignorado por git)
 ├── opencode.json              # Config del harness OpenCode
+├── .mcp.json                  # Servidores MCP project-scope (Claude Code; SSE, perfil mcp)
 ├── docs/
 │   ├── RUNBOOK.md             # Manual operativo: ciclo de vida, higiene, recuperación
-│   └── INTEGRATIONS.md        # Compatibilidad multi-harness (OpenCode/Antigravity/Codex/Claude)
+│   ├── INTEGRATIONS.md        # Compatibilidad multi-harness (OpenCode/Antigravity/Codex/Claude)
+│   └── MCP.md                 # Registro canónico de servidores MCP (puertos, estado, fuentes)
 ├── scripts/
 │   ├── docker-audit.sh        # Auditoría mensual de recursos (solo lectura)
 │   ├── smoke-test.sh          # Valida las 28 herramientas críticas en el contenedor
-│   └── check-agents.sh        # Valida el wiring de agentes/skills de los 4 harnesses
+│   ├── check-agents.sh        # Valida el wiring de agentes/skills de los 4 harnesses
+│   └── check-mcp.sh           # Valida consistencia MCP entre los 4 harnesses
 ├── reports/                   # Reportes y auditorías fechadas (ver reports/README.md)
 └── .agents/                   # FUENTE ÚNICA DE VERDAD (agentes planos + skills)
-    ├── agents/*.md            # Prompts de 8 subagentes (formato plano nativo Antigravity)
+    ├── agents/*.md            # Prompts de 9 subagentes (formato plano nativo Antigravity)
     ├── skills/*/SKILL.md      # Manuales técnicos detallados por dominio
-    └── rules/*.md             # 6 reglas condicionales por contexto (globs-triggered)
+    └── rules/*.md             # 7 reglas condicionales por contexto (globs-triggered)
 ```
 
 ---
