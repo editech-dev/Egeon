@@ -1,0 +1,134 @@
+# Runbook Operativo — kali-docker-pentest-lab
+
+Manual operativo compartido para **humanos y agentes de IA**. Describe el ciclo de vida completo del laboratorio: operación diaria, escaneo bajo demanda, higiene de disco, respaldos y recuperación ante desastre.
+
+---
+
+## 1. Identidad del entorno
+
+| Elemento | Valor |
+|---|---|
+| Proyecto Compose | `kali-docker-pentest-lab` |
+| Servicio principal | `kali-custom` → contenedor `kali_custom_environment` |
+| Servicio opcional | `openvas` → contenedor `openvas_gvm` (perfil `scanner`) |
+| Red interna | `security-net` (bridge) |
+| Volúmenes | `openvas_data`, `openvas_var` |
+| GUI OpenVAS | https://localhost:9392 |
+| Credenciales | Variables `OPENVAS_USERNAME` / `OPENVAS_PASSWORD` en `.env` |
+
+**Regla de alcance inquebrantable**: toda operación Docker queda limitada a recursos con label `com.docker.compose.project=kali-docker-pentest-lab`. Nunca tocar imágenes, volúmenes o contenedores de otros proyectos.
+
+---
+
+## 2. Operación diaria (Makefile)
+
+```bash
+make up          # Levanta Kali (único servicio por defecto)
+make shell       # Shell interactivo dentro de Kali
+make down        # Detiene y elimina contenedores (volúmenes persisten)
+make status      # Estado de contenedores + resumen de recursos
+make help        # Lista completa de targets
+```
+
+El workspace completo del repo está montado en `/workspace` dentro del contenedor; los artefactos generados (`reports/`, `evidence/`, `recon/`, `triage/`) persisten en el host automáticamente.
+
+---
+
+## 3. Escaneo con OpenVAS (bajo demanda)
+
+OpenVAS **no arranca por defecto** (perfil `scanner`) y tiene el auto-update del feed **desactivado** (`AUTO_UPDATE=NO`). Esto es deliberado para evitar crecimiento anómalo de disco.
+
+```bash
+make scan-up     # Arranca openvas_gvm
+# Primera vez: sincroniza el feed NVT una única vez (~5-8GB, NO recurrente)
+# GUI: https://localhost:9392
+
+make sync-feed   # Sincronización manual posterior del feed (solo si se necesita)
+make scan-down   # Detiene y elimina el contenedor (el volumen persiste)
+```
+
+Consulta desde Kali hacia OpenVAS vía GMP/TLS:
+
+```bash
+gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" \
+  tls --hostname openvas --port 9390 --xml "<get_version/>"
+```
+
+---
+
+## 4. Higiene de disco y monitoreo
+
+Histórico: este proyecto llegó a acumular **63GB anómalos** (volumen OpenVAS en auto-sync + build cache residual). Las salvaguardas actuales:
+
+| Salvaguarda | Mecanismo | Umbral de alerta |
+|---|---|---|
+| Feed OpenVAS | `AUTO_UPDATE=NO` + perfil bajo demanda | volumen `openvas_data` > 10GB sin escaneos recientes |
+| Límites de recursos | `mem_limit`/`cpus` por servicio | consumo sostenido al límite |
+| Logs de contenedor | json-file 10MB × 3 rotación | — |
+| Healthchecks | tools-check (kali) / TCP 9392 (openvas) | estado `unhealthy` |
+| Auditoría mensual | `make audit` | cualquier volumen creciendo >2GB/mes |
+| Build cache | regenerable | > 5GB → `make clean-cache` |
+
+---
+
+## 5. Validación de la imagen
+
+```bash
+make lint         # hadolint sobre nuestro propio Dockerfile
+make smoke-test   # verifica 28 herramientas críticas dentro del contenedor
+```
+
+Nota: Kali sustituyó `gobuster` por `feroxbuster` como fuzzer por defecto en `kali-tools-web`; el smoke test ya refleja esta realidad.
+
+---
+
+## 6. Respaldos
+
+Contenido a preservar (todo vive en el repo/host, no en contenedores):
+
+- `my_kali_data/` — datos persistentes del entorno Kali
+- `reports/`, `evidence/`, `recon/`, `triage/` — artefactos de auditoría
+- `.env` — credenciales (NUNCA a git; copia física segura)
+
+```bash
+tar czf lab-backup-$(date +%F).tgz my_kali_data reports evidence recon triage .env
+```
+
+---
+
+## 7. Recuperación ante desastre
+
+### 7.1 Imagen corrupta o herramientas ausentes (smoke test falla)
+```bash
+docker compose build --no-cache && make up && make smoke-test
+```
+Costo: ~30 min y ~5GB de descarga de paquetes (una vez).
+
+### 7.2 Reset del volumen OpenVAS (crecimiento anómalo o corrupción)
+```bash
+make scan-down
+docker volume rm kali-docker-pentest-lab_openvas_data   # libera su tamaño (~GB)
+# El feed se re-sincona una vez en el próximo make scan-up
+```
+
+### 7.3 Reset total del laboratorio (estado limpio de fábrica)
+```bash
+make down
+docker compose down -v --remove-orphans    # ¡elimina volúmenes del proyecto!
+docker rmi kali-docker-pentest-lab-kali-custom
+docker compose build && make up && make smoke-test
+```
+
+### 7.4 Diagnóstico rápido de disco
+```bash
+make audit            # inventario solo lectura con umbrales
+docker system df -v   # detalle completo global (referencia)
+```
+
+---
+
+## 8. Convenciones
+
+- Reportes y auditorías → `reports/YYYY-MM-DD-<tema>.md` (ver `reports/README.md`)
+- Commits atómicos por dominio → subagente `git-manager`
+- Cambios de infraestructura (Dockerfile/compose) → siempre seguidos de `make lint && make smoke-test`

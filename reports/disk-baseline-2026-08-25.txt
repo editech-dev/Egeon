@@ -1,0 +1,112 @@
+### BASELINE mar 25 ago 2026 16:40:41 -05
+S.ficheros     Tamaño Usados  Disp Uso% Montado en
+/dev/sda2        1,8T   601G  1,2T  35% /
+TYPE            TOTAL     ACTIVE    SIZE      RECLAIMABLE
+Images          21        4         28.71GB   7.729GB (26%)
+Containers      7         0         29.61kB   29.61kB (100%)
+Local Volumes   19        3         96.57GB   86.97GB (90%)
+Build Cache     42        0         28.61GB   19.78GB
+Images space usage:
+
+REPOSITORY                             TAG                   IMAGE ID       CREATED         SIZE      SHARED SIZE   UNIQUE SIZE   CONTAINERS
+kali-docker-pentest-lab-kali-custom    latest                03e484fe188c   3 weeks ago     8.9GB     0B            8.903GB       0
+immauss/openvas                        latest                bed757907dff   4 weeks ago     3.79GB    0B            3.792GB       0
+futbol-libre-caddy                     latest                1e1a7edfa240   6 weeks ago     111MB     62.86MB       48.14MB       1
+public.ecr.aws/supabase/edge-runtime   v1.74.2               72d69a90c0d4   2 months ago    712MB     0B            712.2MB       0
+caddy                                  alpine                af555904a096   2 months ago    62.9MB    62.86MB       0B            0
+lscr.io/linuxserver/duckdns            latest                2b4fcf401f68   2 months ago    35.3MB    0B            35.32MB       1
+public.ecr.aws/supabase/edge-runtime   v1.74.0               028f109b27eb   3 months ago    712MB     0B            712.1MB       0
+ghcr.io/coollabsio/coolify             4.0.0                 110ac949f270   4 months ago    393MB     8.45MB        384.2MB       0
+postgres                               15-alpine             c1dd58d6cec8   4 months ago    274MB     8.45MB        265.4MB       0
+redis                                  7-alpine              9210b8dc25f1   4 months ago    41.4MB    0B            41.41MB       0
+ghcr.io/coollabsio/coolify-realtime    1.0.13                9c506f3b199b   4 months ago    711MB     0B            710.8MB       0
+ollama/ollama                          latest                8a83449c249f   4 months ago    6.04GB    0B            6.037GB       3
+ghcr.io/open-webui/open-webui          main                  ea51ab128ef7   5 months ago    4.74GB    0B            4.741GB       0
+nikolaik/python-nodejs                 python3.11-nodejs20   d14ae8d7fcee   5 months ago    1.53GB    0B            1.528GB       2
+hello-world                            latest                e2ac70e7319a   5 months ago    10.1kB    0B            10.07kB       0
+ghcr.io/coollabsio/sentinel            0.0.21                a6e0345a55ec   5 months ago    32.1MB    0B            32.1MB        0
+portainer/portainer-ce                 alpine                194d8c66265e   6 months ago    191MB     8.442MB       182.3MB       0
+postgres                               17-alpine             9104a94e2568   6 months ago    279MB     8.442MB       270.5MB       0
+hadolint/hadolint                      latest                c56f1fc7c4ab   11 months ago   54.7MB    0B            54.73MB       0
+traefik                                v3.1                  075808f3fdf7   22 months ago   178MB     0B            178.4MB       0
+kaazing/tcpdump                        latest                8eb8566bab02   9 years ago     5.29MB    0B            5.289MB       0
+
+Containers space usage:
+
+CONTAINER ID   IMAGE                                        COMMAND                  LOCAL VOLUMES   SIZE      CREATED       STATUS                    NAMES
+f1b701422813   8a83449c249f                                 "/bin/ollama -d"         0               0B        7 hours ago   Exited (1) 7 hours ago    dazzling_pike
+ea86e57efd40   8a83449c249f                                 "/bin/ollama serve"      0               468B      7 hours ago   Exited (0) 7 hours ago    sleepy_snyder
+3e820bb56b15   nikolaik/python-nodejs:python3.11-nodejs20   "sleep infinity"         0               6.8kB     8 days ago    Exited (143) 7 days ago   hermes-8683b201
+618bd37e808f   nikolaik/python-nodejs:python3.11-nodejs20   "sleep infinity"         0               0B        8 days ago    Exited (143) 7 days ago   hermes-966d8790
+785a3c546ad1   ollama/ollama:latest                         "/bin/ollama serve"      1               0B        2 weeks ago   Exited (0) 7 hours ago    ollama
+47041af693cd   futbol-libre-caddy                           "caddy run --config …"   2               0B        6 weeks ago   Exited (0) 7 hours ago    caddy-proxy
+c69f04bc0581   lscr.io/linuxserver/duckdns:latest           "/init"                  0               22.3kB    6 weeks ago   Exited (0) 7 hours ago    duckdns-updater
+
+Local Volumes space usage:
+
+VOLUME NAME                                                        LINKS     SIZE
+304a145680158cb39963378fe1ac003042f547e5dcbd516e194d8fc911be61cc   0         606B
+coolify-db                                                         0         135.6MB
+d11dzul65r22cm9vxp8tfbhf_browser-data                              0         1.16GB
+coolify-redis                                                      0         2.866MB
+supabase_edge_runtime_cgcwmykvxsymmweqnhnb                         0         1.329MB
+xhwxiclxs2o3uqsp6mvzu9gx_supabase-db-config                        0         15.64kB
+postgres-data-tcgcosggg8g088o8swksk00o                             0         7.78GB
+622abf41c4a540a712f8ddc18c456e84eb0e03c73f4c3e50876e4ef0eca77c53   0         0B
+futbol-libre_caddy_data                                            1         6.171kB
+kali-docker-pentest-lab_openvas_data                               0         34.38GB
+kali-docker-pentest-lab_openvas_var                                0         50.63MB
+ollama_data                                                        1         9.608GB
+supabase_edge_runtime_syvmfffloaizphqtmxxy                         0         671.5kB
+xhwxiclxs2o3uqsp6mvzu9gx_supabase-db-data                          0         76.81MB
+d11dzul65r22cm9vxp8tfbhf_openclaw-data                             0         6.702MB
+f84goo0ck0cs8w80cgwgogs8_portainer-data                            0         1.05MB
+futbol-libre_caddy_config                                          1         462B
+v48c0kckwwgkookkw0cksoks_ollama                                    0         41.35GB
+v48c0kckwwgkookkw0cksoks_open-webui                                0         2.015GB
+
+Build cache usage: 28.61GB
+
+CACHE ID       CACHE TYPE     SIZE      CREATED        LAST USED      USAGE     SHARED
+zt0c1tg6cyop   regular        705MB     3 months ago   3 months ago   1         false
+ti2trolhaqcs   regular        707MB     3 months ago   3 months ago   1         false
+wgu1refgildj   regular        10.6kB    3 months ago   3 months ago   1         false
+nc6b3lve63nu   regular        0B        3 months ago   3 months ago   1         false
+12firj06frsy   source.local   946B      3 months ago   3 months ago   4         false
+mg1k2ns5qi21   regular        0B        3 months ago   3 months ago   4         false
+d5pdzk9djfgb   source.local   0B        3 months ago   3 months ago   4         false
+n3pjpem8c7qm   regular        0B        6 weeks ago    6 weeks ago    1         true
+c2ubu3h2q500   regular        0B        6 weeks ago    6 weeks ago    1         true
+k9g6px0cspja   regular        0B        6 weeks ago    6 weeks ago    1         true
+xe79a6gr886f   regular        0B        6 weeks ago    6 weeks ago    2         true
+jq3sqy4vj9u1   regular        0B        6 weeks ago    6 weeks ago    1         false
+w0pp3rqx8nzc   regular        0B        6 weeks ago    6 weeks ago    1         false
+zbhah30k5s34   regular        0B        6 weeks ago    6 weeks ago    1         false
+q3ar8zkg745u   regular        0B        6 weeks ago    6 weeks ago    1         false
+edur4t0ygwb3   regular        0B        6 weeks ago    6 weeks ago    1         false
+rztktqfof62a   regular        0B        6 weeks ago    6 weeks ago    1         false
+tbm3fq049vhc   regular        0B        6 weeks ago    6 weeks ago    1         false
+ucor1vkn4zty   regular        0B        6 weeks ago    6 weeks ago    1         true
+qnzc69o3ilwd   regular        0B        6 weeks ago    6 weeks ago    1         false
+gmdtzyumxsy0   regular        1.65GB    6 weeks ago    6 weeks ago    1         false
+z39pykra8wfu   regular        48.1MB    6 weeks ago    6 weeks ago    1         true
+tjmtgp91qk8p   frontend       0B        6 weeks ago    6 weeks ago    1         false
+n6ah7d2kfo3j   source.local   0B        6 weeks ago    6 weeks ago    1         false
+x48tapp5md66   source.local   189B      6 weeks ago    6 weeks ago    1         false
+osn104p53h7x   source.local   1.07kB    4 weeks ago    4 weeks ago    6         false
+dyx6wyf4rwlh   regular        0B        3 weeks ago    3 weeks ago    1         false
+i6fr1ittwd92   regular        0B        4 weeks ago    3 weeks ago    8         true
+yodeaagmqg3u   regular        0B        3 weeks ago    3 weeks ago    1         false
+avimy3iwy9ls   regular        8.36GB    3 weeks ago    3 weeks ago    1         false
+u5og85ipfikl   regular        0B        3 weeks ago    3 weeks ago    1         false
+8kxvn8uod04l   regular        0B        3 weeks ago    3 weeks ago    1         false
+pph6zkoxgcoe   regular        0B        3 weeks ago    3 weeks ago    1         false
+oidfji6haa4f   regular        8.36GB    3 weeks ago    3 weeks ago    1         false
+mex2da3jnqte   regular        54.7MB    3 weeks ago    3 weeks ago    5         true
+k7nbast5k9gm   regular        0B        3 weeks ago    3 weeks ago    1         false
+z3crkb9qh7c6   regular        168MB     3 weeks ago    3 weeks ago    3         true
+y7s9c7to7idv   regular        8.41GB    3 weeks ago    3 weeks ago    2         true
+0ykkegf53zzk   regular        149MB     3 weeks ago    3 weeks ago    1         true
+8r4jgcnwe3ib   source.local   1.1kB     4 weeks ago    3 weeks ago    9         false
+yj5p255da2rm   regular        0B        3 weeks ago    3 weeks ago    1         true
+wy22q5jxsulv   source.local   0B        4 weeks ago    3 weeks ago    15        false
