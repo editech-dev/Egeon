@@ -76,6 +76,7 @@ Histórico: este proyecto llegó a acumular **63GB anómalos** (volumen OpenVAS 
 ```bash
 make lint         # hadolint sobre nuestro propio Dockerfile
 make smoke-test   # verifica 28 herramientas críticas dentro del contenedor
+make check-agents # valida el wiring de agentes/skills (OpenCode, Antigravity, Codex, Claude Code)
 ```
 
 Nota: Kali sustituyó `gobuster` por `feroxbuster` como fuzzer por defecto en `kali-tools-web`; el smoke test ya refleja esta realidad.

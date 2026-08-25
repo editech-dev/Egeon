@@ -1,0 +1,106 @@
+# Multi-Harness Integrations Guide
+
+Official compatibility guide for consuming this repository's agent system
+(`.agents/`) from AI coding harnesses. Verified against vendor documentation as
+of **2026-08-25**.
+
+---
+
+## Design principle
+
+`.agents/` is the **single source of truth**. No symlinks, no generated copies.
+Every harness consumes the canonical files through its native mechanism or,
+when discovery is not available, through a thin orientation file that points to
+them. Content is edited exactly once.
+
+```
+.agents/agents/<name>.md        ← canonical subagent prompts (flat format)
+.agents/skills/<name>/SKILL.md  ← canonical skill manuals (Agent Skills format)
+AGENTS.md                       ← master instructions (native for Codex/Antigravity/OpenCode)
+CLAUDE.md                       ← only bridge file: @AGENTS.md import + delegation registry
+opencode.json                   ← OpenCode wiring (references canonical files)
+```
+
+---
+
+## Compatibility matrix
+
+| Component | OpenCode | Antigravity (IDE + `agy` CLI) | OpenAI Codex CLI | Claude Code |
+|---|---|---|---|---|
+| Instructions | `opencode.json` → `instructions` | Native since v1.20.3 | Native (standard creator) | `CLAUDE.md` `@AGENTS.md` import |
+| Skills | Auto-discovered from `.agents/skills/` | Auto-discovered from `.agents/skills/` | Auto-discovered (same layout) | Read on demand via registry |
+| Subagents | `opencode.json` `{file:...}` refs | Auto-discovered flat `.agents/agents/*.md` (`agy --agent <name>`) | Registry pattern (shared) | Registry pattern (CLAUDE.md) |
+
+---
+
+## Per-harness setup & verification
+
+### OpenCode
+
+- **Wiring**: `opencode.json` declares `instructions: ["AGENTS.md"]` and 8 agents referencing `{file:.agents/agents/<name>.md}`. Skills are discovered natively — OpenCode scans `.agents/skills/*/SKILL.md` among its documented locations ([docs.opencode.ai/docs/skills](https://opencode.ai/docs/skills/)).
+- **Verify**: start `opencode` in the repo root; check `<available_skills>` lists the 8 skills; confirm subagent roster shows the 8 specialists.
+- Frontmatter contract: skill `name` must equal the directory name and match `^[a-z0-9]+(-[a-z0-9]+)*$`.
+
+### Google Antigravity (IDE + `agy` CLI)
+
+- **Wiring**: zero config. Antigravity reads root `AGENTS.md` natively (since v1.20.3), discovers workspace skills at `.agents/skills/<name>/SKILL.md`, and Custom Agents as flat markdown files under `.agents/agents/` ([antigravity.google/docs/rules-workflows](https://antigravity.google/docs/rules-workflows), [blog: Introducing Custom Agents](https://antigravity.google/blog/introducing-custom-agents)).
+- **Usage**: launch a specialist with `agy --agent nmap-scanner`; list them with `agy agents`.
+- Our flat `<name>.md` layout was chosen precisely because it is Antigravity's native Custom Agent format.
+
+### OpenAI Codex CLI
+
+- **Wiring**: zero config for instructions and skills. Codex concatenates root `AGENTS.md` into every session context (it pioneered the AGENTS.md standard) and discovers project skills from repo directories toward the CWD using the same SKILL.md format ([developers.openai.com/codex](https://developers.openai.com/codex/cli), community-verified layout `.agents/skills/`).
+- **Subagents**: Codex uses its own TOML format (`.codex/agents/*.toml`). To stay duplication-free we deliberately do NOT maintain TOML copies; Codex delegates through the same read-based registry defined in AGENTS.md (§ Multi-Harness Compatibility).
+- **Constraints** (documented, no action needed):
+  - Instruction chain limit: 32 KiB default (`project_doc_max_bytes`) — our AGENTS.md ≈ 7 KB.
+  - Project layers load only when the repository is marked trusted; untrusted repos skip `.codex/` layers entirely.
+- **Verify**: `codex status`; then ask *"Summarize the current instructions"* — the answer must reflect AGENTS.md guardrails.
+
+### Claude Code
+
+- **Wiring**: single bridge file `CLAUDE.md`. First line imports the master doc (`@AGENTS.md`, Anthropic's officially documented interop pattern); a delegation registry maps each domain to its prompt file and skill manual. No `.claude/` directory, no symlinks ([code.claude.com/docs/en/memory](https://code.claude.com/docs/en/memory), [/docs/en/sub-agents](https://code.claude.com/docs/en/sub-agents)).
+- **Behavior**: first session triggers a one-time approval prompt for the external `@AGENTS.md` import.
+- **Delegation**: main session reads `.agents/agents/<domain>.md`, spawns Task with that content, subagent reads the linked SKILL.md before acting.
+
+---
+
+## Shared delegation pattern (Claude Code & Codex)
+
+```text
+1. Task matches a specialized domain (e.g., "run an Nmap scan").
+2. Read .agents/agents/nmap-scanner.md → adopt role.
+3. Read .agents/skills/nmap-scanner/SKILL.md → follow operational manual.
+4. Execute task under AGENTS.md guardrails (project scope, make targets).
+```
+
+This costs one file-read per invocation and buys: zero drift, zero duplicates,
+zero OS-specific breakage.
+
+---
+
+## Validation
+
+Run anytime:
+
+```bash
+make check-agents   # 64 checks: frontmatter, name==file/dir, prompt→skill links,
+                    # opencode.json refs, CLAUDE.md registry paths
+```
+
+## Roadmap (optional, out of scope)
+
+- Codex native routing: generate 8 thin `.codex/agents/<name>.toml` stubs whose
+  `developer_instructions` say *"Read .agents/agents/<name>.md and follow it"* —
+  enables spawn-by-name without duplicating content. Only if native subagent UX
+  becomes necessary.
+
+---
+
+## Sources consulted (2026-08-25)
+
+| Vendor | Source |
+|---|---|
+| OpenCode | docs.opencode.ai — Agent Skills (updated 2026-08-25); /docs/rules |
+| Antigravity | antigravity.google/docs/rules-workflows; blog Introducing Custom Agents (2026-08-12); agy CLI reference v1.1.x |
+| OpenAI Codex | developers.openai.com/codex/guides/agents-md; /codex/subagents; /codex/config-reference (32 KiB limit) |
+| Anthropic Claude Code | code.claude.com/docs/en/memory (@import pattern); /docs/en/sub-agents (frontmatter schema) |

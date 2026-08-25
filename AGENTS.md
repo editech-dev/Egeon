@@ -45,26 +45,63 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 
 ```
 .
-├── AGENTS.md                  # Master documentation & agent instructions
+├── AGENTS.md                  # Master documentation & agent instructions (read natively by Codex & Antigravity)
 ├── agents.md                  # Alias reference to AGENTS.md
+├── CLAUDE.md                  # Claude Code bridge: @AGENTS.md import + delegation registry (no duplication)
 ├── README.md                  # Human-facing documentation (Spanish)
 ├── Makefile                   # Single operations interface
 ├── Dockerfile                 # Container environment equipped with security toolset
 ├── docker-compose.yml         # Orchestration: kali-custom + openvas (scanner profile)
 ├── .dockerignore              # Minimal build context
 ├── .env.example               # Credential template (.env is git-ignored)
+├── opencode.json              # OpenCode harness config (references canonical agent files)
 ├── docs/
-│   └── RUNBOOK.md             # Operational runbook (lifecycle, hygiene, recovery)
+│   ├── RUNBOOK.md             # Operational runbook (lifecycle, hygiene, recovery)
+│   └── INTEGRATIONS.md        # Multi-harness compatibility matrix & verification guide
 ├── scripts/
 │   ├── docker-audit.sh        # Monthly read-only resource audit
-│   └── smoke-test.sh          # Validates 28 critical tools inside the container
+│   ├── smoke-test.sh          # Validates 28 critical tools inside the container
+│   └── check-agents.sh        # Validates agent/skill wiring across harnesses
 ├── reports/                   # Dated audits and reports (see reports/README.md)
-└── .agents/
-    ├── agents/                # Specialized subagent definition prompts
-    │   └── <agent-name>/agent.md   ×8
-    └── skills/                # Extended technical skill manuals
-        └── <skill-name>/SKILL.md   ×8
+└── .agents/                   # SINGLE SOURCE OF TRUTH for agents & skills
+    ├── agents/                # Flat subagent prompts (<name>.md) ×8
+    │   ├── container-hardening-auditor.md
+    │   ├── cicd-sast-sca-auditor.md
+    │   ├── vulnerability-triage-manager.md
+    │   ├── siem-log-analyzer.md
+    │   ├── openvas-scanner-manager.md
+    │   ├── nmap-scanner.md
+    │   ├── metasploit-exploiter.md
+    │   └── git-manager.md
+    └── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×8
 ```
+
+---
+
+## Multi-Harness Compatibility
+
+This repository is a **single-source-of-truth** setup: agents and skills live only in `.agents/`. Each harness consumes them via its native mechanism — no symlinks, no duplicated content, cross-platform safe.
+
+| Component | OpenCode | Antigravity (IDE + `agy` CLI) | OpenAI Codex CLI | Claude Code |
+|---|---|---|---|---|
+| Instructions | `opencode.json` → `instructions` | Native (`AGENTS.md`, v1.20.3+) | **Native** (Codex pioneered the standard) | `CLAUDE.md` imports `@AGENTS.md` |
+| Skills `.agents/skills/*/SKILL.md` | Auto-discovered | Auto-discovered | Auto-discovered (same documented layout) | Read on demand via registry |
+| Agents `.agents/agents/<name>.md` | `opencode.json` `{file:...}` refs | Auto-discovered flat files (`agy --agent <name>`) | Registry pattern (shared below) | Registry pattern (see CLAUDE.md) |
+
+### Shared delegation pattern (Claude Code & Codex)
+
+Harnesses without native discovery of this layout use the read-based registry:
+when delegating a domain task, read `.agents/agents/<domain>.md`, adopt its role,
+and pass its content as the subagent prompt; consult the linked SKILL.md before
+executing domain checks.
+
+### Harness-specific notes
+
+- **OpenCode**: `opencode.json` wires instructions and the 8 agent prompts; skills are discovered natively from `.agents/skills/`.
+- **Antigravity**: verify wiring with `agy agents`; launch a specialist with `agy --agent nmap-scanner`.
+- **Codex**: instruction chain limit is 32 KiB by default (`project_doc_max_bytes`) — our AGENTS.md is ~7 KB. Project layers load only when the repo is trusted. Verify with `codex status`.
+- **Claude Code**: see `CLAUDE.md`; the first external import triggers a one-time approval prompt.
+- Full matrix, sources and verification commands: [`docs/INTEGRATIONS.md`](docs/INTEGRATIONS.md).
 
 ---
 
@@ -72,14 +109,14 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 
 | # | Subagent | Agent prompt | Skill manual | Scope |
 |---|---|---|---|---|
-| 1 | Container Hardening Auditor | [.agents/agents/container-hardening-auditor/agent.md](.agents/agents/container-hardening-auditor/agent.md) | [.agents/skills/container-hardening-auditor/SKILL.md](.agents/skills/container-hardening-auditor/SKILL.md) | CIS Benchmark audits for Dockerfiles/compose/runtime configs |
-| 2 | CI/CD SAST & SCA Auditor | [.agents/agents/cicd-sast-sca-auditor/agent.md](.agents/agents/cicd-sast-sca-auditor/agent.md) | [.agents/skills/cicd-sast-sca-auditor/SKILL.md](.agents/skills/cicd-sast-sca-auditor/SKILL.md) | Semgrep SAST, Trivy SCA, SBOM, CI workflow security |
-| 3 | Vulnerability Triage Manager | [.agents/agents/vulnerability-triage-manager/agent.md](.agents/agents/vulnerability-triage-manager/agent.md) | [.agents/skills/vulnerability-triage-manager/SKILL.md](.agents/skills/vulnerability-triage-manager/SKILL.md) | CVSS v3.1/v4.0 scoring, EPSS, CISA KEV prioritization |
-| 4 | SIEM & Log Analyzer | [.agents/agents/siem-log-analyzer/agent.md](.agents/agents/siem-log-analyzer/agent.md) | [.agents/skills/siem-log-analyzer/SKILL.md](.agents/skills/siem-log-analyzer/SKILL.md) | auth.log/syslog/Docker/web log anomaly detection |
-| 5 | OpenVAS Scanner Manager | [.agents/agents/openvas-scanner-manager/agent.md](.agents/agents/openvas-scanner-manager/agent.md) | [.agents/skills/openvas-scanner-manager/SKILL.md](.agents/skills/openvas-scanner-manager/SKILL.md) | Greenbone scans via gvm-cli GMP/TLS, XML report export → triage |
-| 6 | Nmap Scanner | [.agents/agents/nmap-scanner/agent.md](.agents/agents/nmap-scanner/agent.md) | [.agents/skills/nmap-scanner/SKILL.md](.agents/skills/nmap-scanner/SKILL.md) | Recon, port/service/OS detection, NSE scripting |
-| 7 | Metasploit Exploiter | [.agents/agents/metasploit-exploiter/agent.md](.agents/agents/metasploit-exploiter/agent.md) | [.agents/skills/metasploit-framework/SKILL.md](.agents/skills/metasploit-framework/SKILL.md) | Exploitation, msfvenom payloads, Meterpreter, pivoting |
-| 8 | Git Version Control Manager | [.agents/agents/git-manager/agent.md](.agents/agents/git-manager/agent.md) | [.agents/skills/git-manager/SKILL.md](.agents/skills/git-manager/SKILL.md) | Atomic conventional commits grouped by domain, no push |
+| 1 | Container Hardening Auditor | [.agents/agents/container-hardening-auditor.md](.agents/agents/container-hardening-auditor.md) | [.agents/skills/container-hardening-auditor/SKILL.md](.agents/skills/container-hardening-auditor/SKILL.md) | CIS Benchmark audits for Dockerfiles/compose/runtime configs |
+| 2 | CI/CD SAST & SCA Auditor | [.agents/agents/cicd-sast-sca-auditor.md](.agents/agents/cicd-sast-sca-auditor.md) | [.agents/skills/cicd-sast-sca-auditor/SKILL.md](.agents/skills/cicd-sast-sca-auditor/SKILL.md) | Semgrep SAST, Trivy SCA, SBOM, CI workflow security |
+| 3 | Vulnerability Triage Manager | [.agents/agents/vulnerability-triage-manager.md](.agents/agents/vulnerability-triage-manager.md) | [.agents/skills/vulnerability-triage-manager/SKILL.md](.agents/skills/vulnerability-triage-manager/SKILL.md) | CVSS v3.1/v4.0 scoring, EPSS, CISA KEV prioritization |
+| 4 | SIEM & Log Analyzer | [.agents/agents/siem-log-analyzer.md](.agents/agents/siem-log-analyzer.md) | [.agents/skills/siem-log-analyzer/SKILL.md](.agents/skills/siem-log-analyzer/SKILL.md) | auth.log/syslog/Docker/web log anomaly detection |
+| 5 | OpenVAS Scanner Manager | [.agents/agents/openvas-scanner-manager.md](.agents/agents/openvas-scanner-manager.md) | [.agents/skills/openvas-scanner-manager/SKILL.md](.agents/skills/openvas-scanner-manager/SKILL.md) | Greenbone scans via gvm-cli GMP/TLS, XML report export → triage |
+| 6 | Nmap Scanner | [.agents/agents/nmap-scanner.md](.agents/agents/nmap-scanner.md) | [.agents/skills/nmap-scanner/SKILL.md](.agents/skills/nmap-scanner/SKILL.md) | Recon, port/service/OS detection, NSE scripting |
+| 7 | Metasploit Exploiter | [.agents/agents/metasploit-exploiter.md](.agents/agents/metasploit-exploiter.md) | [.agents/skills/metasploit-framework/SKILL.md](.agents/skills/metasploit-framework/SKILL.md) | Exploitation, msfvenom payloads, Meterpreter, pivoting |
+| 8 | Git Version Control Manager | [.agents/agents/git-manager.md](.agents/agents/git-manager.md) | [.agents/skills/git-manager/SKILL.md](.agents/skills/git-manager/SKILL.md) | Atomic conventional commits grouped by domain, no push |
 
 ---
 

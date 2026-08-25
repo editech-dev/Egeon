@@ -37,29 +37,25 @@ make scan-down         # lo detiene (el volumen persiste)
 .
 ├── AGENTS.md                  # Instrucciones maestras para agentes de IA (en inglés)
 ├── agents.md                  # Alias a AGENTS.md
+├── CLAUDE.md                  # Puente Claude Code (@AGENTS.md, sin duplicación)
 ├── README.md                  # Este documento (humanos, español)
 ├── Makefile                   # Interfaz única de operaciones (up/down/scan/audit...)
 ├── Dockerfile                 # Entorno Kali robustecido (build multietapa, kali-tools-*, móvil)
 ├── docker-compose.yml         # Orquestación: kali-custom + openvas (perfil scanner)
 ├── .dockerignore              # Contexto de build mínimo
 ├── .env.example               # Plantilla de credenciales (.env va ignorado por git)
+├── opencode.json              # Config del harness OpenCode
 ├── docs/
-│   └── RUNBOOK.md             # Manual operativo: ciclo de vida, higiene, recuperación
+│   ├── RUNBOOK.md             # Manual operativo: ciclo de vida, higiene, recuperación
+│   └── INTEGRATIONS.md        # Compatibilidad multi-harness (OpenCode/Antigravity/Codex/Claude)
 ├── scripts/
 │   ├── docker-audit.sh        # Auditoría mensual de recursos (solo lectura)
-│   └── smoke-test.sh          # Valida las 28 herramientas críticas en el contenedor
+│   ├── smoke-test.sh          # Valida las 28 herramientas críticas en el contenedor
+│   └── check-agents.sh        # Valida el wiring de agentes/skills de los 4 harnesses
 ├── reports/                   # Reportes y auditorías fechadas (ver reports/README.md)
-└── .agents/
-    ├── agents/                # Prompts de 8 subagentes especializados
-    │   ├── container-hardening-auditor/agent.md
-    │   ├── cicd-sast-sca-auditor/agent.md
-    │   ├── vulnerability-triage-manager/agent.md
-    │   ├── siem-log-analyzer/agent.md
-    │   ├── openvas-scanner-manager/agent.md
-    │   ├── nmap-scanner/agent.md
-    │   ├── metasploit-exploiter/agent.md
-    │   └── git-manager/agent.md
-    └── skills/                # Manuales técnicos detallados por dominio (SKILL.md por agente)
+└── .agents/                   # FUENTE ÚNICA DE VERDAD (agentes planos + skills)
+    ├── agents/*.md            # Prompts de 8 subagentes (formato plano nativo Antigravity)
+    └── skills/*/SKILL.md      # Manuales técnicos detallados por dominio
 ```
 
 ---
@@ -136,6 +132,7 @@ Definidos en `.agents/agents/*/agent.md` con sus manuales en `.agents/skills/*/S
 ## Documentación operativa
 
 - **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — ciclo de vida completo: operación diaria, escaneo bajo demanda, higiene de disco, respaldos y recuperación ante desastre.
+- **[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)** — compatibilidad con OpenCode, Antigravity CLI, Codex y Claude Code desde una fuente única.
 - **[AGENTS.md](AGENTS.md)** — reglas operativas y guardrails para agentes de IA.
 - **[reports/](reports/README.md)** — historial de auditorías de disco e informes.
 
