@@ -6,6 +6,7 @@
 # Environment and secrets
 .env
 .env.*
+!.env.example
 
 # Antigravity / Agent state local overrides if any
 .gemini/
