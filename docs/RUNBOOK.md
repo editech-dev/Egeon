@@ -131,5 +131,6 @@ docker system df -v   # detalle completo global (referencia)
 ## 8. Convenciones
 
 - Reportes y auditorías → `reports/YYYY-MM-DD-<tema>.md` (ver `reports/README.md`)
+- Reglas condicionales de dominio → `.agents/rules/*.md` (activación por globs; ver `docs/INTEGRATIONS.md`)
 - Commits atómicos por dominio → subagente `git-manager`
 - Cambios de infraestructura (Dockerfile/compose) → siempre seguidos de `make lint && make smoke-test`

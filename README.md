@@ -55,7 +55,8 @@ make scan-down         # lo detiene (el volumen persiste)
 ├── reports/                   # Reportes y auditorías fechadas (ver reports/README.md)
 └── .agents/                   # FUENTE ÚNICA DE VERDAD (agentes planos + skills)
     ├── agents/*.md            # Prompts de 8 subagentes (formato plano nativo Antigravity)
-    └── skills/*/SKILL.md      # Manuales técnicos detallados por dominio
+    ├── skills/*/SKILL.md      # Manuales técnicos detallados por dominio
+    └── rules/*.md             # 6 reglas condicionales por contexto (globs-triggered)
 ```
 
 ---

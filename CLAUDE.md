@@ -29,6 +29,20 @@ When a task matches a specialized domain, delegate via the Task tool
 For simple or single-domain questions, answer directly after reading the
 relevant files yourself instead of spawning a subagent.
 
+### Conditional rules registry
+
+Domain rules live once in `.agents/rules/*.md`. When a task edits files matching
+a rule's `globs:`, read that rule first and treat it as binding:
+
+| Rule | Applies when touching |
+|---|---|
+| `.agents/rules/dockerfile.md` | `Dockerfile` |
+| `.agents/rules/docker-compose.md` | `docker-compose.yml` |
+| `.agents/rules/shell-scripts.md` | `scripts/**/*.sh` |
+| `.agents/rules/agents-wiring.md` | anything under `.agents/**` |
+| `.agents/rules/docs-style.md` | root/docs/reports markdown |
+| `.agents/rules/git-discipline.md` | any commit work (description-triggered) |
+
 ### Operational reminders
 
 - All guardrails, canonical commands (`make ...`), and disk hygiene policies are

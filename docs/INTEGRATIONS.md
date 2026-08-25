@@ -29,7 +29,33 @@ opencode.json                   ← OpenCode wiring (references canonical files)
 |---|---|---|---|---|
 | Instructions | `opencode.json` → `instructions` | Native since v1.20.3 | Native (standard creator) | `CLAUDE.md` `@AGENTS.md` import |
 | Skills | Auto-discovered from `.agents/skills/` | Auto-discovered from `.agents/skills/` | Auto-discovered (same layout) | Read on demand via registry |
+| Rules | Loaded via `instructions` glob in `opencode.json` | Auto-discovered from `.agents/rules/` (native dir) | Read on demand via AGENTS.md orientation | Read on demand via CLAUDE.md registry |
 | Subagents | `opencode.json` `{file:...}` refs | Auto-discovered flat `.agents/agents/*.md` (`agy --agent <name>`) | Registry pattern (shared) | Registry pattern (CLAUDE.md) |
+
+---
+
+## Rules subsystem (`.agents/rules/*.md`)
+
+Six conditional domain constraints that complement (never duplicate) the
+AGENTS.md constitution and the skills manuals:
+
+| Rule | Trigger (`globs:`) |
+|---|---|
+| `dockerfile.md` | `Dockerfile` |
+| `docker-compose.md` | `docker-compose.yml` |
+| `shell-scripts.md` | `scripts/**/*.sh` |
+| `agents-wiring.md` | `.agents/**/*.md` |
+| `docs-style.md` | root/docs/reports markdown |
+| `git-discipline.md` | description-triggered (no globs by design) |
+
+Per-harness behavior:
+
+- **Antigravity**: native workspace-rules directory; consumes files automatically (12K char limit per rule — enforced by `make check-agents`).
+- **OpenCode**: injected into every session context through the `instructions` glob `.agents/rules/*.md` in `opencode.json`.
+- **Claude Code / Codex**: no native consumption of this path; both use the read-on-demand registries (CLAUDE.md table / AGENTS.md matrix). The frontmatter `globs:` line doubles as explicit trigger metadata for these readers.
+
+Content boundary: rules contain ONLY domain constraints not present elsewhere;
+universal guardrails remain exclusively in AGENTS.md.
 
 ---
 

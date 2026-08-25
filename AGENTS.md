@@ -73,7 +73,8 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
     │   ├── nmap-scanner.md
     │   ├── metasploit-exploiter.md
     │   └── git-manager.md
-    └── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×8
+    ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×8
+    └── rules/                 # Conditional domain constraints (<topic>.md) ×6, globs-triggered
 ```
 
 ---
@@ -86,6 +87,7 @@ This repository is a **single-source-of-truth** setup: agents and skills live on
 |---|---|---|---|---|
 | Instructions | `opencode.json` → `instructions` | Native (`AGENTS.md`, v1.20.3+) | **Native** (Codex pioneered the standard) | `CLAUDE.md` imports `@AGENTS.md` |
 | Skills `.agents/skills/*/SKILL.md` | Auto-discovered | Auto-discovered | Auto-discovered (same documented layout) | Read on demand via registry |
+| Rules `.agents/rules/*.md` | Loaded via `instructions` glob | Auto-discovered (native rules dir) | Read on demand (shared registry in this file) | Read on demand (registry in CLAUDE.md) |
 | Agents `.agents/agents/<name>.md` | `opencode.json` `{file:...}` refs | Auto-discovered flat files (`agy --agent <name>`) | Registry pattern (shared below) | Registry pattern (see CLAUDE.md) |
 
 ### Shared delegation pattern (Claude Code & Codex)
