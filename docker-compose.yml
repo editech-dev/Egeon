@@ -10,37 +10,60 @@ services:
     volumes:
       - ./my_kali_data:/root/data
       - .:/workspace
-      - ./reports:/workspace/reports
-      - ./evidence:/workspace/evidence
-      - ./recon:/workspace/recon
-      - ./triage:/workspace/triage
     working_dir: /workspace
     networks:
       - security-net
     restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "bash", "-c", "command -v nmap >/dev/null && command -v trivy >/dev/null"]
+      interval: 60s
+      timeout: 10s
+      retries: 3
+      start_period: 30s
+    mem_limit: 8g
+    cpus: 4
 
   openvas:
-    image: immauss/openvas:latest
+    # Version pinned by digest (reproducible, no surprise pulls)
+    image: immauss/openvas@sha256:7b337243f175c79d2a3a9b9fbf182fbcd0052147e80578485b94d8aad21fded6
     container_name: openvas_gvm
+    profiles: ["scanner"]
     restart: unless-stopped
     ports:
       - "9392:9392"
     environment:
-      - PASSWORD=admin
-      - USERNAME=admin
+      - PASSWORD=${OPENVAS_PASSWORD:-admin}
+      - USERNAME=${OPENVAS_USERNAME:-admin}
       - RELAYHOST=172.16.10.1
       - SMTPPORT=25
-      - AUTO_UPDATE=YES
+      - AUTO_UPDATE=NO
     volumes:
       - openvas_data:/data
       - openvas_var:/var
-      - /run/docker.sock:/var/run/docker.sock
       - ./reports:/reports
     cap_add:
       - NET_RAW
       - NET_ADMIN
     networks:
       - security-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/9392'"]
+      interval: 60s
+      timeout: 10s
+      retries: 5
+      start_period: 10m
+    mem_limit: 6g
+    cpus: 3
 
 networks:
   security-net:

@@ -1,0 +1,28 @@
+# VCS y estado local
+.git/
+.gitignore
+.gemini/
+
+# Datos de volumen y evidencias (no viajan en el contexto de build)
+my_kali_data/
+reports/
+evidence/
+recon/
+triage/
+
+# Logs y temporales
+*.log
+*.tmp
+
+# Entorno y secretos
+.env
+.env.*
+
+# Documentación y configuración del agente (innecesarias en la imagen)
+AGENTS.md
+agents.md
+README.md
+opencode.json
+.agents/
+.opencode/
+scripts/
