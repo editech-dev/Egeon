@@ -31,6 +31,21 @@ for d in .agents/skills/*/; do
   fi
 done
 
+echo "== Rules (.agents/rules/*.md) =="
+if [ -d .agents/rules ]; then
+  for f in .agents/rules/*.md; do
+    name=$(basename "$f")
+    size=$(wc -c < "$f")
+    if [ "$size" -lt 12000 ]; then ok "$name tamaño ${size}B < límite Antigravity 12K"; else fail "$name excede 12K (${size}B)"; fi
+    grep -qm1 '^description:' "$f" && ok "$name description presente" || fail "$name sin description"
+    head -1 "$f" | grep -q '^---' && ok "$name frontmatter delimitado" || fail "$name sin frontmatter YAML"
+    grep -qm1 '^globs:' "$f" && ok "$name globs declarados" || { grep -qm1 '^trigger:[[:space:]]*description' "$f" && ok "$name trigger por descripción (sin globs)" || fail "$name sin globs ni trigger declarado"; }
+  done
+  if grep -rqn '](file:///' .agents/rules/; then fail "enlaces file:/// prohibidos en rules"; else ok "rules sin enlaces absolutos"; fi
+else
+  echo "  (directorio .agents/rules no existe — omitido)"
+fi
+
 echo "== Enlaces prompt->skill (relativos desde .agents/agents/) =="
 for f in .agents/agents/*.md; do
   while IFS= read -r link; do
