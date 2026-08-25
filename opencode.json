@@ -47,21 +47,39 @@
       "description": "Atomic git commits grouped by domain, conventional commit format, no remote push.",
       "mode": "subagent",
       "prompt": "{file:.agents/agents/git-manager.md}"
+    },
+    "web-app-scanner": {
+      "description": "Agentic web vulnerability assessment - nuclei, sqlmap, ffuf, Burp via MCP tools or containerized CLI fallbacks.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/web-app-scanner.md}"
     }
   },
 
   "mcp": {
-    "metasploit": {
-      "type": "local",
-      "command": ["python3", "-m", "metasploit_mcp"],
-      "enabled": false,
-      "timeout": 120000
-    },
     "nmap": {
-      "type": "local",
-      "command": ["npx", "-y", "@ebowwa/mcp-nmap"],
-      "enabled": false,
-      "timeout": 300000
+      "type": "remote",
+      "url": "http://127.0.0.1:8001/sse",
+      "enabled": false
+    },
+    "metasploit": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8002/sse",
+      "enabled": false
+    },
+    "openvas": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8003/sse",
+      "enabled": false
+    },
+    "nuclei": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8004/sse",
+      "enabled": false
+    },
+    "semgrep": {
+      "type": "remote",
+      "url": "http://127.0.0.1:8005/sse",
+      "enabled": false
     }
   }
 }

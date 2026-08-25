@@ -1,0 +1,24 @@
+{
+  "mcpServers": {
+    "nmap": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8001/sse"
+    },
+    "metasploit": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8002/sse"
+    },
+    "openvas": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8003/sse"
+    },
+    "nuclei": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8004/sse"
+    },
+    "semgrep": {
+      "type": "sse",
+      "url": "http://127.0.0.1:8005/sse"
+    }
+  }
+}

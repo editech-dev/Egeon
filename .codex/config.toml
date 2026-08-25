@@ -1,0 +1,18 @@
+# Codex CLI project config — MCP servers for the security lab.
+# Loaded only when this repository is marked trusted (codex trust).
+# Servers are unreachable unless the MCP compose profile is active (make mcp-up).
+
+[mcp_servers.nmap]
+url = "http://127.0.0.1:8001/sse"
+
+[mcp_servers.metasploit]
+url = "http://127.0.0.1:8002/sse"
+
+[mcp_servers.openvas]
+url = "http://127.0.0.1:8003/sse"
+
+[mcp_servers.nuclei]
+url = "http://127.0.0.1:8004/sse"
+
+[mcp_servers.semgrep]
+url = "http://127.0.0.1:8005/sse"

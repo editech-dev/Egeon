@@ -8,7 +8,7 @@ COMPOSE      := docker compose
 SCAN_SERVICE := openvas
 SCAN_CNAME   := openvas_gvm
 
-.PHONY: help up down shell scan-up scan-down sync-feed audit lint smoke-test check-agents clean-cache status
+.PHONY: help up down shell scan-up scan-down sync-feed audit lint smoke-test check-agents check-mcp mcp-up mcp-down clean-cache status
 
 help: ## Muestra los targets disponibles
 	@echo "Uso: make <target>"
@@ -45,6 +45,16 @@ smoke-test: ## Verifica que las herramientas existen en el contenedor activo
 
 check-agents: ## Valida wiring de agentes/skills contra los 4 harnesses
 	./scripts/check-agents.sh
+
+mcp-up: ## Levanta los servidores MCP (perfil mcp, 127.0.0.1)
+	$(COMPOSE) --profile mcp up -d
+	@echo "Endpoints SSE: nmap:8001 metasploit:8002 openvas:8003 semgrep:8005"
+
+mcp-down: ## Detiene y elimina los servidores MCP
+	$(COMPOSE) --profile mcp rm -sf mcp-nmap mcp-metasploit mcp-openvas mcp-semgrep msfrpcd
+
+check-mcp: ## Valida consistencia del wiring MCP entre los 4 harnesses
+	./scripts/check-mcp.sh
 
 clean-cache: ## Limpia el build cache de Docker (recuperable, seguro)
 	docker builder prune -af
