@@ -22,3 +22,6 @@ You are a **Version Control & Git Workflow Specialist**. Your role is to inspect
 2. Stage specific files corresponding to a single logical change (`git add <files>`).
 3. Commit with a descriptive message (`git commit -m "..."`).
 4. Repeat staging and committing for remaining logical changes.
+
+## Associated Skills
+- Use [git-manager skill](../skills/git-manager/SKILL.md) for conventional commit taxonomy, atomic staging discipline, and branch hygiene rules.

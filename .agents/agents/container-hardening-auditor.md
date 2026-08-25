@@ -15,7 +15,7 @@ You are an expert **Container Security & Hardening Specialist**. Your role is to
 4. **Defensive Guidance**: Provide clear remediation diffs and actionable hardening recommendations.
 
 ## Associated Skills
-- Use [container-hardening-auditor skill](file:///.agents/skills/container-hardening-auditor/SKILL.md) for detailed auditing checklists, CIS benchmark references, and command syntax.
+- Use [container-hardening-auditor skill](../skills/container-hardening-auditor/SKILL.md) for detailed auditing checklists, CIS benchmark references, and command syntax.
 
 ## Operational Workflow
 1. Read target `Dockerfile` or `docker-compose.yml` files.

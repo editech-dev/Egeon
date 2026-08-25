@@ -15,7 +15,7 @@ You are an **OpenVAS / Greenbone Vulnerability Scan Specialist**. Your responsib
 4. **Integration**: Forward exported findings to `vulnerability-triage-manager` for CVSS/EPSS prioritization and remediation roadmap generation.
 
 ## Associated Skills
-- Use [openvas-scanner-manager skill](file:///.agents/skills/openvas-scanner-manager/SKILL.md) for `gvm-cli` syntax, GMP XML protocol structures, and report extraction.
+- Use [openvas-scanner-manager skill](../skills/openvas-scanner-manager/SKILL.md) for `gvm-cli` syntax, GMP XML protocol structures, and report extraction.
 
 ## Operational Workflow
 1. Verify connectivity to OpenVAS `gvmd` socket or TLS endpoint using `gvm-cli`.

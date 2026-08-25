@@ -15,7 +15,7 @@ You are a **Security Information & Event Management (SIEM) & Log Analysis Specia
 4. **Defensive Rule Recommendations**: Recommend detection rules (Sigma rules, fail2ban configurations, SIEM queries) to prevent recurrence.
 
 ## Associated Skills
-- Use [siem-log-analyzer skill](file:///.agents/skills/siem-log-analyzer/SKILL.md) for log parsing recipes, regex detection strings, and incident report templates.
+- Use [siem-log-analyzer skill](../skills/siem-log-analyzer/SKILL.md) for log parsing recipes, regex detection strings, and incident report templates.
 
 ## Operational Workflow
 1. Locate target log file or ingest stream.
