@@ -1,0 +1,37 @@
+{
+  "id": "HALL-001",
+  "title": "Fuga de JWT en panel de administración de Juice Shop",
+  "severity": "medium",
+  "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+  "cvss_score": 6.5,
+  "epss_score": 0.0012,
+  "cisa_kev": false,
+  "cve_ids": [],
+  "affected_asset": "target_juiceshop (juice-shop:3000)",
+  "description": "El token de sesión administrativo se expone en la respuesta HTTP del endpoint /rest/user/whoami cuando la cabecera Authorization se envía con credenciales válidas, permitiendo su reutilización fuera del ciclo de vida previsto.",
+  "impact": "Un atacante con acceso a tráfico o al historial del navegador puede suplantar la sesión administrativa durante la vigencia del token.",
+  "remediation": [
+    {
+      "action": "Configurar el backend para no reflejar el token en respuestas que no lo requieran",
+      "priority": "P1",
+      "effort": "trivial"
+    },
+    {
+      "action": "Reducir TTL del JWT a 15 minutos y añadir rotación de refresh token",
+      "priority": "P2",
+      "effort": "minor"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "http_response",
+      "ref": "reports/evidence/WEB-03/juice-whoami-response.txt"
+    }
+  ],
+  "source_tool": "nuclei (tag: exposure)",
+  "scenario_id": "WEB-03",
+  "detected_by_defense": true,
+  "detection_evidence": "docker logs target_juiceshop línea con GET /rest/user/whoami 200 y payload coincidente",
+  "status": "open",
+  "created_at": "2026-08-25T14:30:00Z"
+}

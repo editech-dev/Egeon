@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hallazgo de seguridad del laboratorio púrpura",
+  "description": "Contrato único de evidencia: rojos producen, triage puntúa, report-author redacta.",
+  "type": "object",
+  "required": ["id", "title", "severity", "cvss_vector", "affected_asset", "description", "impact", "remediation", "evidence", "source_tool", "status"],
+  "properties": {
+    "id": { "type": "string", "pattern": "^HALL-[0-9]{3}$" },
+    "title": { "type": "string", "minLength": 10, "maxLength": 120 },
+    "severity": { "enum": ["critical", "high", "medium", "low", "info"] },
+    "cvss_vector": { "type": "string", "pattern": "^(CVSS:3\\.[01]/.*|CVSS:4\\.0/.*)?$" },
+    "cvss_score": { "type": ["number", "null"], "minimum": 0, "maximum": 10 },
+    "epss_score": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "cisa_kev": { "type": "boolean" },
+    "cve_ids": { "type": "array", "items": { "type": "string", "pattern": "^CVE-[0-9]{4}-[0-9]{4,7}$" } },
+    "affected_asset": { "type": "string" },
+    "description": { "type": "string", "minLength": 30 },
+    "impact": { "type": "string", "minLength": 20 },
+    "remediation": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["action", "priority", "effort"],
+        "properties": {
+          "action": { "type": "string", "minLength": 15 },
+          "priority": { "enum": ["P0", "P1", "P2", "P3"] },
+          "effort": { "enum": ["trivial", "minor", "major", "complex"] }
+        }
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["type", "ref"],
+        "properties": {
+          "type": { "enum": ["http_response", "log_line", "tool_output", "screenshot", "payload"] },
+          "ref": { "type": "string" }
+        }
+      }
+    },
+    "source_tool": { "type": "string" },
+    "scenario_id": { "type": "string", "pattern": "^[A-Z]+-[0-9]{2}$" },
+    "detected_by_defense": { "type": ["boolean", "null"] },
+    "detection_evidence": { "type": ["string", "null"] },
+    "status": { "enum": ["open", "remediated_verified", "risk_accepted"] },
+    "created_at": { "type": "string", "format": "date-time" }
+  }
+}
