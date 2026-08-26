@@ -47,6 +47,22 @@ make sync-feed   # Sincronización manual posterior del feed (solo si se necesit
 make scan-down   # Detiene y elimina el contenedor (el volumen persiste)
 ```
 
+### Objetivos vulnerables y loop púrpura (perfiles `targets`)
+
+El ambiente de pruebas (juice-shop, dvwa) vive en `docker-compose.targets.yml` — nunca arranca con `make up`:
+
+```bash
+make targets-up     # Levanta objetivos (requiere ambiente productivo previo)
+make targets-down   # Los detiene
+
+make purple-up      # Loop completo: kali + OpenVAS + MCP + objetivos
+make purple-quick   # Capa determinista INFRA-01 (gate antes de cualquier prueba agéntica)
+make purple-test    # Suite completa (recordatorio de delegación del catálogo)
+make purple-down    # Teardown del ambiente púrpura
+```
+
+Catálogo: `scenarios/*.yaml` (10 escenarios). Evidencia: `reports/evidence/`. Informe tipo: [`reports/2026-08-26-informe-pentest-lab.md`](../reports/2026-08-26-informe-pentest-lab.md). Guía completa: [WALKTHROUGH.md](WALKTHROUGH.md). Regla vinculante del ciclo: `.agents/rules/purple-loop.md`.
+
 ### Servidores MCP (capa agéntica, perfil `mcp`)
 
 Los servidores MCP corren contenedorizados exponiendo SSE en `127.0.0.1` — nunca arrancan solos:

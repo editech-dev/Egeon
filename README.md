@@ -26,6 +26,19 @@ make scan-up           # arranca openvas_gvm (primera vez: sync inicial ~5-8GB)
 make scan-down         # lo detiene (el volumen persiste)
 ```
 
+### Loop púrpura: ataque + defensa auto-validados (bajo demanda)
+
+Objetivos vulnerables reales (Juice Shop, DVWA) + 11 agentes IA que atacan, detectan, puntúan y **redactan el informe con remediaciones**:
+
+```bash
+make purple-up         # ambiente completo de pruebas
+make purple-quick      # gate determinista (segundos)
+make purple-test       # suite de 10 escenarios → informe estándar
+make purple-down
+```
+
+Resultado vivo: [informe 10/10 PASS](reports/2026-08-26-informe-pentest-lab.md) · guía: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
+
 - **GUI Greenbone (GSA)**: https://localhost:9392 — credenciales de `.env`.
 - **Kali interactivo**: `make shell`.
 
