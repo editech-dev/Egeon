@@ -1,0 +1,15 @@
+id: WEB-03
+nombre: Escaneo de CVEs conocidas con nuclei
+tipo: agéntico
+atacante: web-app-scanner (nuclei)
+objetivo: juice-shop:3000
+precondiciones:
+  - scripts/scope-check.sh juice-shop → 0
+pasos:
+  - nuclei -u http://juice-shop:3000 -tags cve,exposure,misconfiguration -severity medium,high,critical -o reports/evidence/WEB-03/raw/nuclei.txt
+  - convertir hallazgos a reports/findings/HALL-*.json conforme a schema.json
+deteccion_esperada:
+  - docker logs target_juiceshop registra las peticiones de plantillas nuclei
+pass_if: ≥1 hallazgo severity>=medium emitido como JSON válido contra el schema
+timeout_s: 600
+notas: Juice Shop expone hallazgos estables de la familia exposure/misconfiguration; si nuclei no encuentra nada revisar actualización de plantillas (CALIBRATION)

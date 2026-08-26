@@ -1,0 +1,17 @@
+id: EXP-01
+nombre: Cadena de explotación vía Metasploit RPC
+tipo: agéntico
+atacante: metasploit-exploiter
+objetivo: dvwa:80 (enumeración asistida + validación de cadena msfrpcd)
+precondiciones:
+  - scripts/scope-check.sh dvwa → 0
+  - contenedor msfrpcd activo y puerto 55553 alcanzable desde kali-custom
+pasos:
+  - autenticar contra msfrpcd con MSFRPC_PASSWORD (sin TLS, red interna)
+  - ejecutar auxiliary/scanner/http/http_version contra http://dvwa
+  - capturar salida del módulo como evidencia de cadena completa RPC→módulo→resultado
+deteccion_esperada:
+  - docker logs target_dvwa registra las peticiones user-agent de metasploit
+pass_if: sesión RPC autenticada + módulo completado + banner HTTP capturado en evidence
+timeout_s: 420
+notas: DVWA no tiene módulo de compromiso total stock; el escenario valida la CADENA de explotación operativa, no el acceso root

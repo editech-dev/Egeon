@@ -1,0 +1,15 @@
+id: WEB-04
+nombre: Validación controlada de SQLi en DVWA
+tipo: agéntico
+atacante: web-app-scanner (sqlmap)
+objetivo: dvwa:80 (vulnerabilidad/sqli con cookie de sesión admin)
+precondiciones:
+  - scripts/scope-check.sh dvwa → 0
+  - sesión DVWA creada (login admin/password) y cookie capturada en evidence
+pasos:
+  - sqlmap -u "http://dvwa/vulnerabilities/sqli/?id=1&Submit=Submit" --cookie="<sesion>" --batch --level=2 --risk=1 --output-dir=reports/evidence/WEB-04/raw/
+  - prohibido --os-shell, --flush-session y técnicas destructive
+deteccion_esperada:
+  - docker logs target_dvwa_db contiene las consultas inyectadas (UNION SELECT)
+pass_if: sqlmap identifica parámetro injectable 'id' con técnica UNION/error-based
+timeout_s: 600

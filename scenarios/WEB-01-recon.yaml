@@ -1,0 +1,17 @@
+id: WEB-01
+nombre: Reconocimiento de servicios sobre target-net
+tipo: agéntico
+atacante: nmap-scanner
+objetivo: juice-shop:3000 + dvwa:80 (desde kali-custom)
+precondiciones:
+  - scripts/scope-check.sh juice-shop → 0
+  - scripts/scope-check.sh dvwa → 0
+pasos:
+  - nmap -sV --open -p 3000 juice-shop
+  - nmap -sV --open -p 80 dvwa
+deteccion_esperada:
+  - docker logs target_juiceshop contiene la conexión entrante del escaneo
+pass_if: >
+  salida contiene "http" como servicio abierto en ambos objetivos y
+  evidencia cruda guardada en reports/evidence/WEB-01/raw/
+timeout_s: 300

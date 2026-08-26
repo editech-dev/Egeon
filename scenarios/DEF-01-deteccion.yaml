@@ -1,0 +1,14 @@
+id: DEF-01
+nombre: Validación de detección sobre logs de objetivos
+tipo: agéntico
+defensor: siem-log-analyzer
+objetivo: docker logs de target_juiceshop, target_dvwa, target_dvwa_db
+precondiciones:
+  - WEB-01..04 y EXP-01 ejecutados previamente en esta corrida (logs con huellas)
+pasos:
+  - extraer logs de los 3 contenedores objetivo a reports/evidence/DEF-01/logs/
+  - buscar huellas de cada ataque - nmap SYN, ráfaga 404 feroxbuster, user-agent nuclei, payloads UNION SELECT de sqlmap, UA metasploit
+  - emitir matriz ataque→detectado→evidencia(línea log)
+pass_if: ≥4 de 5 ataques previos con huella verificable en logs; los NO detectados se registran como brecha (resultado válido, no fallo del escenario)
+timeout_s: 180
+notas: este escenario alimenta directamente la sección 4 del informe púrpura

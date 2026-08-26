@@ -1,0 +1,12 @@
+id: INFRA-01
+nombre: Conectividad base del campo de batalla
+tipo: determinista
+ejecutor: scripts/purple-smoke.sh (sin IA)
+objetivo: kali-custom, juice-shop:3000, dvwa:80, dvwa-db, endpoints MCP 8001-8005, ping GMP openvas:9390
+pasos:
+  - contenedores del proyecto healthy (kali, targets)
+  - kali alcanza juice-shop y dvwa por DNS de target-net
+  - endpoints SSE MCP responden cabecera HTTP en 127.0.0.1:8001..8005
+  - puerto GMP 9390 de openvas acepta conexión TCP
+pass_if: todas las verificaciones exit 0
+timeout_s: 120

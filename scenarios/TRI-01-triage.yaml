@@ -1,0 +1,12 @@
+id: TRI-01
+nombre: Puntuación y priorización end-to-end de hallazgos
+tipo: agéntico
+defensor: vulnerability-triage-manager
+objetivo: reports/findings/HALL-*.json generados en esta corrida
+pasos:
+  - validar cada JSON contra reports/findings/schema.json
+  - completar cvss_score, epss_score, cisa_kev cuando falten
+  - reordenar por severidad desc → EPSS desc → KEV
+  - asignar prioridades de remediación P0-P3 coherentes con la política EPSS>0.1 o KEV → P0/P1
+pass_if: todos los hallazgos de la corrida quedan puntuados y priorizados sin romper el schema
+timeout_s: 120

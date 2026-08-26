@@ -1,0 +1,17 @@
+id: OPS-01
+nombre: Escaneo OpenVAS contra DVWA
+tipo: agéntico
+defensor: openvas-scanner-manager (gvm-cli GMP/TLS)
+objetivo: dvwa desde openvas_gvm
+precondiciones:
+  - scripts/scope-check.sh dvwa → 0
+  - make scan-up ejecutado y healthcheck healthy de openvas_gvm
+pasos:
+  - crear task GMP apuntando a la IP de dvwa en target-net (config de escaneo "Full and fast ultimate" o "Discovery" para duración acotada)
+  - iniciar scan y esperar estado Done (timeout del escenario)
+  - exportar reporte XML a reports/evidence/OPS-01/raw/
+  - contar resultados por severidad
+deteccion_esperada: n/a — este escenario ES la detección
+pass_if: reporte XML exportado con ≥1 resultado de severidad media o superior sobre dvwa
+timeout_s: 1800
+notas: escenario LENTO (~10-20 min con config Discovery); el loop lo marca como capa OPS separada dentro de purple-test

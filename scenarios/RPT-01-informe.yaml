@@ -1,0 +1,17 @@
+id: RPT-01
+nombre: Informe estándar púrpura generado y aceptado
+tipo: agéntico
+defensor: report-author
+objetivo: reports/YYYY-MM-DD-informe-pentest-lab.md
+precondiciones:
+  - TRI-01 PASS (hallazgos puntuados)
+  - DEF-01 PASS (matriz de detección completa)
+pasos:
+  - consumir findings JSON + veredictos de escenarios de la corrida
+  - redactar informe siguiendo reports/templates/informe-pentest.md secciones 1-6
+  - ejecutar checklist de aceptación de la plantilla
+pass_if: >
+  informe existe en reports/, pasa los 6 ítems del checklist de aceptación,
+  todo hallazgo tiene ≥1 recomendación accionable y la sección 4 refleja
+  fielmente los veredictos de DEF-01 sin celdas vacías
+timeout_s: 300
