@@ -1,0 +1,11 @@
+Starting Nmap 7.99 ( https://nmap.org ) at 2026-08-26 00:48 +0000
+Nmap scan report for dvwa (10.0.14.5)
+Host is up (0.000077s latency).
+rDNS record for 10.0.14.5: target_dvwa.kali-docker-pentest-lab_target-net
+
+PORT   STATE SERVICE VERSION
+80/tcp open  http    Apache httpd 2.4.68 ((Debian))
+MAC Address: 22:6D:97:B5:D0:5D (Unknown)
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.61 seconds

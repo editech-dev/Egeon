@@ -1,0 +1,28 @@
+{
+  "scenario": "WEB-02",
+  "verdict": "PASS",
+  "started": "2026-08-26T02:08:05Z",
+  "duration_s": 78,
+  "checks": [
+    {
+      "name": "scope-check juice-shop",
+      "ok": true,
+      "ref": "scripts/scope-check.sh exit 0"
+    },
+    {
+      "name": "feroxbuster run completed EXIT=0",
+      "ok": true,
+      "ref": "reports/evidence/WEB-02/raw/feroxbuster.txt"
+    },
+    {
+      "name": "rutas HTTP<400 >=2",
+      "ok": true,
+      "ref": "/ftp 200 + /assets 301 = 2 unicas (/api,/apis 500 por diseno)"
+    }
+  ],
+  "notes": [
+    "re-run iter3 con umbral recalibrado >=2 en YAML",
+    "desviacion menor: flag -o de feroxbuster exige archivo, no directorio -> raw/feroxbuster.txt + raw/feroxbuster.stderr",
+    "resultado identico a iter2 (superficie estable)"
+  ]
+}

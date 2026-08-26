@@ -1,0 +1,40 @@
+{
+  "id": "HALL-001",
+  "title": "Endpoint de métricas Prometheus expuesto sin autenticación en Juice Shop",
+  "severity": "medium",
+  "cvss_vector": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:N/A:N",
+  "cvss_score": 5.3,
+  "epss_score": null,
+  "cisa_kev": false,
+  "affected_asset": "target_juiceshop:3000 (/metrics)",
+  "description": "El endpoint http://juice-shop:3000/metrics responde 200 text/plain con formato de exposición Prometheus sin requerir autenticación. Filtra métricas operativas internas (contadores LLM juiceshop_llm_*_tokens_total, histogramas de latencia, gauges de proceso Node) que revelan tecnología, versión de runtime y patrones de uso a cualquier cliente no autenticado alcanzable desde target-net.",
+  "impact": "Un atacante obtiene reconocimiento gratuito de la infraestructura (stack, endpoints internos, volúmenes de uso) facilitando ataques dirigidos, y las series temporales pueden exponer información de negocio como volumen de consultas al chatbot.",
+  "remediation": [
+    {
+      "action": "Restringir el acceso a /metrics a la red interna de monitoreo mediante regla de ACL en proxy frontal o firewall de red",
+      "priority": "P2",
+      "effort": "trivial"
+    },
+    {
+      "action": "Habilitar autenticación bearer-token en el recolector de métricas y auditar etiquetas sensibles emitidas",
+      "priority": "P3",
+      "effort": "minor"
+    }
+  ],
+  "evidence": [
+    {
+      "type": "tool_output",
+      "ref": "reports/evidence/WEB-03/raw/nuclei.txt ([prometheus-metrics] [http] [medium] http://juice-shop:3000/metrics)"
+    },
+    {
+      "type": "http_response",
+      "ref": "reports/evidence/WEB-03/raw/metrics_probe.txt (GET /metrics -> 200 text/plain; version=0.0.4, exposición Prometheus)"
+    }
+  ],
+  "source_tool": "nuclei v3.11.0 (tags cve,exposure,misconfiguration)",
+  "scenario_id": "WEB-03",
+  "detected_by_defense": false,
+  "detection_evidence": "Sin registro HTTP de la petición GET /metrics en docker logs target_juiceshop (brecha B1: juice-shop no emite request-logging); solo evento indirecto posterior 'Solved exposedMetricsChallenge'.",
+  "status": "open",
+  "created_at": "2026-08-26T02:05:00Z"
+}

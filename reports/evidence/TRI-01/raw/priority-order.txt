@@ -1,0 +1,5 @@
+# TRI-01 orden de priorizacion: severity DESC -> EPSS DESC -> CISA KEV
+# politica: KEV=true o EPSS>0.1 => P0/P1 ; resto mapea por severidad (crit/high->P1, med->P2, low/info->P3)
+# iter3: re-ordenado tras incorporar HALL-002 (OPS-01 OpenVAS medium 4.8); ambos sin CVE -> epss=null por diseño
+1. HALL-001 | sev=medium | cvss=5.3 | epss=None | kev=False | prioridad_asignada=P2 | SLA=30d | asset=target_juiceshop:3000 (/metrics)
+2. HALL-002 | sev=medium | cvss=4.8 | epss=None | kev=False | prioridad_asignada=P2 | SLA=30d | asset=target_dvwa...:80 (/login.php password en claro) | detected_by_defense=true (OpenVAS OPS-01)

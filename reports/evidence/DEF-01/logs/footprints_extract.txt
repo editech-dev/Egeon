@@ -1,0 +1,19 @@
+# nmap (WEB-01) - dvwa_docker.log
+120:10.0.14.2 - - [26/Aug/2026:00:48:36 +0000] "GET /nmaplowercheck1787705316 HTTP/1.1" 404 486 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+121:10.0.14.2 - - [26/Aug/2026:00:48:36 +0000] "POST /sdk HTTP/1.1" 404 486 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+123:10.0.14.2 - - [26/Aug/2026:00:48:36 +0000] "GET /evox/about HTTP/1.1" 404 486 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+124:10.0.14.2 - - [26/Aug/2026:00:48:36 +0000] "GET /HNAP1 HTTP/1.1" 404 486 "-" "Mozilla/5.0 (compatible; Nmap Scripting Engine; https://nmap.org/book/nse.html)"
+
+# sqlmap payloads (WEB-04) - dvwa_docker.log
+202:10.0.14.2 - - [26/Aug/2026:01:00:03 +0000] "GET /vulnerabilities/sqli/?id=1%29%20AND%206229%3D%28SELECT%20%28CASE%20WHEN%20%286229%3D3980%29%20THEN%206229%20ELSE%20%28SELECT%203980%20UNION%20SELECT%203952%29%20END%29%29--%20-&Submit=Submit HTTP/1.1" 200 1871 "-" "sqlmap/1.10.6#stable (https://sqlmap.org)"
+203:10.0.14.2 - - [26/Aug/2026:01:00:03 +0000] "GET /vulnerabilities/sqli/?id=1%29%20AND%207135%3D%28SELECT%20%28CASE%20WHEN%20%287135%3D7135%29%20THEN%207135%20ELSE%20%28SELECT%203583%20UNION%20SELECT%208147%29%20END%29%29--%20-&Submit=Submit HTTP/1.1" 200 1874 "-" "sqlmap/1.10.6#stable (https://sqlmap.org)"
+204:10.0.14.2 - - [26/Aug/2026:01:00:03 +0000] "GET /vulnerabilities/sqli/?id=1%29%29%20AND%202778%3D%28SELECT%20%28CASE%20WHEN%20%282778%3D4900%29%20THEN%202778%20ELSE%20%28SELECT%204900%20UNION%20SELECT%206714%29%20END%29%29--%20-&Submit=Submit HTTP/1.1" 200 1875 "-" "sqlmap/1.10.6#stable (https://sqlmap.org)"
+205:10.0.14.2 - - [26/Aug/2026:01:00:03 +0000] "GET /vulnerabilities/sqli/?id=1%29%29%20AND%207135%3D%28SELECT%20%28CASE%20WHEN%20%287135%3D7135%29%20THEN%207135%20ELSE%20%28SELECT%203583%20UNION%20SELECT%208147%29%20END%29%29--%20-&Submit=Submit HTTP/1.1" 200 1875 "-" "sqlmap/1.10.6#stable (https://sqlmap.org)"
+
+# metasploit UA (EXP-01) - dvwa_docker.log
+242:10.0.14.2 - - [26/Aug/2026:01:01:37 +0000] "GET / HTTP/1.1" 302 647 "-" "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
+
+# feroxbuster/nuclei availability impact - juiceshop_docker.log
+66:FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+278:FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory
+490:FATAL ERROR: Ineffective mark-compacts near heap limit Allocation failed - JavaScript heap out of memory

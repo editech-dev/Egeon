@@ -1,0 +1,5 @@
+RHOSTS => dvwa
+RPORT => 80
+[+] 10.0.14.5:80 Apache/2.4.68 (Debian) ( Powered by PHP/8.5.9, 302-login.php )
+[*] Scanned 1 of 1 hosts (100% complete)
+[*] Auxiliary module execution completed

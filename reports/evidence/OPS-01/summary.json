@@ -1,0 +1,49 @@
+{
+  "scenario": "OPS-01",
+  "verdict": "PASS",
+  "started": "2026-08-26T02:09:30Z",
+  "duration_s": 5627,
+  "checks": [
+    {
+      "name": "scope-check dvwa",
+      "ok": true,
+      "ref": "scripts/scope-check.sh exit 0"
+    },
+    {
+      "name": "canal GMP socket unix verificado",
+      "ok": true,
+      "ref": "get_version -> status 200; sockpath /run/gvmd/gvmd.sock"
+    },
+    {
+      "name": "openvas_gvm unido a target-net (persistido en compose)",
+      "ok": true,
+      "ref": "docker inspect: kali-docker-pentest-lab_target-net presente sin fix runtime"
+    },
+    {
+      "name": "feeds ready + config Full and fast disponible",
+      "ok": true,
+      "ref": "NVT 202608250559 ready desde 02:18Z; SCAP/CERT/GVMD_DATA versiones actuales con marcador currently_syncing congelado 02:14:48Z (stale, no bloqueante); config id daba56c8-73ec-11df-a475-002264764cea"
+    },
+    {
+      "name": "task ops01-dvwa-full-fast-iter3 ejecutada a Done",
+      "ok": true,
+      "ref": "task 80b319eb-3cb6-46f1-9614-a8e0c7adafb9, report 63543a67-7d2b-4a55-900b-4211f212a6e3, target afa2c20a-3c9b-4d85-b92d-b63096cf4a40 (dvwa 10.0.14.5), scan 671s"
+    },
+    {
+      "name": "reporte XML exportado",
+      "ok": true,
+      "ref": "reports/evidence/OPS-01/raw/report.xml (268044 bytes)"
+    },
+    {
+      "name": "resultados medium+ >=1 (cvss_base>=4.0)",
+      "ok": true,
+      "ref": "1 Medium (Cleartext Transmission of Sensitive Information via HTTP, cvss 4.8) + 1 Low + 8 Log = 10 resultados"
+    }
+  ],
+  "notes": [
+    "iter3 con calibracion aplicada: config Full and fast sustituye Discovery",
+    "polling de feeds: NVT tardo ~8 min en cargar tras cold-start del contenedor; cap de 20 min respetado",
+    "anomalia menor: marcadores currently_syncing de SCAP/CERT/GVMD_DATA quedan congelados en gvmd.log del arranque; versiones de feed actuales -> se procedio documentandolo",
+    "desviacion menor create_target: imagen requiere port_range/port_list explicito -> se uso <port_range>1-65535</port_range>"
+  ]
+}
