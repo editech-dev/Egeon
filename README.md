@@ -1,5 +1,7 @@
 # Defensive Security & Pentesting Lab (`kali-docker-pentest-lab`)
 
+> ⚠️ **Aviso**: suite de seguridad para laboratorio auto-contenido con objetivos intencionalmente vulnerables propios. Toda la evidencia publicada corresponde a ese entorno aislado. Ver [SECURITY.md](SECURITY.md).
+
 Entorno integral de seguridad defensiva, bastionado y pruebas de penetración containerizado sobre **Kali Linux** y **Greenbone OpenVAS Community Edition**, impulsado por un sistema modular de **Agentes de IA y Skills** (`AGENTS.md` y `.agents/`).
 
 Diseñado para automatizar auditorías de configuración, endurecimiento de contenedores (Container Hardening), análisis estático de código y dependencias (SAST/SCA), gestión de vulnerabilidades con OpenVAS, reconocimiento con Nmap, explotación controlada con Metasploit, auditoría de dispositivos móviles (Android & iOS/iPhone), y análisis de logs (SIEM/Log Analysis).

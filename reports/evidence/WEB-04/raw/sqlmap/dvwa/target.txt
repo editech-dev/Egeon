@@ -1,1 +1,1 @@
-http://dvwa/vulnerabilities/sqli/?id=1&Submit=Submit (GET)  # /usr/bin/sqlmap -u http://dvwa/vulnerabilities/sqli/?id=1&Submit=Submit "--cookie=PHPSESSID=771c5a18668267514efefa0daaec3706; security=low" --batch --level=2 --risk=1 --output-dir=/workspace/reports/evidence/WEB-04/raw/sqlmap
+http://dvwa/vulnerabilities/sqli/?id=1&Submit=Submit (GET)  # /usr/bin/sqlmap -u http://dvwa/vulnerabilities/sqli/?id=1&Submit=Submit "--cookie=PHPSESSID=<redacted-session>; security=low" --batch --level=2 --risk=1 --output-dir=/workspace/reports/evidence/WEB-04/raw/sqlmap
