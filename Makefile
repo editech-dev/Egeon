@@ -52,7 +52,7 @@ mcp-up: ## Levanta los servidores MCP (perfil mcp, 127.0.0.1)
 	@echo "Endpoints SSE: nmap:8001 metasploit:8002 openvas:8003 semgrep:8005"
 
 mcp-down: ## Detiene y elimina los servidores MCP
-	$(COMPOSE) --profile mcp rm -sf mcp-nmap mcp-metasploit mcp-openvas mcp-semgrep msfrpcd
+	$(COMPOSE) --profile mcp rm -sf mcp-nmap mcp-metasploit mcp-semgrep msfrpcd
 
 check-mcp: ## Valida consistencia del wiring MCP entre los 4 harnesses
 	./scripts/check-mcp.sh
