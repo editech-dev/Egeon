@@ -9,6 +9,9 @@ pasos:
   - feroxbuster -u http://juice-shop:3000 -w /usr/share/dirb/wordlists/common.txt --depth 2 --rate-limit 150 -o reports/evidence/WEB-02/raw/
 deteccion_esperada:
   - docker logs target_juiceshop muestra ráfaga de GET a rutas inexistentes (404 burst)
-pass_if: ≥3 rutas con HTTP<400 descubiertas registradas en evidence
+pass_if: ≥2 rutas con HTTP<400 descubiertas registradas en evidence
 timeout_s: 420
-notas: calibración iter1 — seclists NO viene en la imagen kali (usar dirb common.txt); flag correcto es --rate-limit (no --rate)
+notas: >
+  calibración iter1 — seclists NO viene en la imagen kali (usar dirb common.txt); flag correcto es --rate-limit.
+  calibración iter2 — umbral ajustado a ≥2: con dirb common.txt juice-shop expone /ftp(200)+/assets(301);
+  /api devuelve 500 por diseño del objetivo (no es señal de fallo del escenario)

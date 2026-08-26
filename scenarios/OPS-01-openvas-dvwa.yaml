@@ -8,7 +8,8 @@ precondiciones:
   - make scan-up ejecutado y healthcheck healthy de openvas_gvm
 pasos:
   - canal GMP verificado iter2: docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml "<get_version/>" (imagen immauss NO expone GMP/TCP 9390)
-  - crear task GMP apuntando a la IP de dvwa en target-net (config "Discovery" para duración acotada)
+  - verificar openvas_gvm unido a target-net (calibración iter2: compose persiste la membresía)
+  - crear task GMP contra la IP de dvwa con config "Full and fast" (get_configs para nombre exacto); Discovery queda documentado como fallback topológico — techo de severidad low
   - iniciar scan y esperar estado Done (timeout del escenario)
   - exportar reporte XML a reports/evidence/OPS-01/raw/
   - contar resultados por severidad
@@ -16,6 +17,6 @@ deteccion_esperada: n/a — este escenario ES la detección
 pass_if: reporte XML exportado con ≥1 resultado de severidad media o superior sobre dvwa
 timeout_s: 1800
 notas: >
-  calibración iter2 — transporte corregido a socket unix (host: localhost dentro del contenedor,
-  usuario gvm); cold-start de feed NVT tras volumen nuevo puede añadir 10-25 min antes del primer scan;
+  calibración iter2 — transporte corregido a socket unix; cold-start de feed NVT tras volumen nuevo añade 5-15 min;
+  calibración iter3 — config Full and fast sustituye a Discovery (techo low insuficiente para pass_if medium+);
   :9392 solo es señal de GUI web (gsad), no de GMP
