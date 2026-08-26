@@ -57,6 +57,7 @@ services:
       - NET_ADMIN
     networks:
       - security-net
+      - target-net
     logging:
       driver: json-file
       options:
