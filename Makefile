@@ -60,7 +60,7 @@ check-mcp: ## Valida consistencia del wiring MCP entre los 4 harnesses
 targets-up: ## Levanta los objetivos vulnerables (perfil targets, ambiente de pruebas)
 	$(COMPOSE) up -d kali-custom
 	$(COMPOSE_TARGETS) --profile targets up -d juice-shop dvwa dvwa-db
-	@echo "Objetivos: juice-shop http://127.0.0.1:3000 | dvwa http://127.0.0.1:8080 (admin/password al primer login)"
+	@echo "Objetivos: juice-shop http://127.0.0.1:3000 | dvwa http://127.0.0.1:8080 (admin/password; inicializar BD en /setup.php la primera vez)"
 
 targets-down: ## Detiene y elimina los objetivos vulnerables
 	$(COMPOSE_TARGETS) --profile targets rm -sf juice-shop dvwa dvwa-db

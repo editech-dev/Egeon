@@ -7,6 +7,11 @@ services:
     cap_add:
       - NET_RAW
       - NET_ADMIN
+    environment:
+      # Wiring consistente para agentes que autentican contra msfrpcd (EXP-01)
+      - MSFRPC_PASSWORD=${MSFRPC_PASSWORD:-msfrpc-lab}
+      - OPENVAS_USERNAME=${OPENVAS_USERNAME:-admin}
+      - OPENVAS_PASSWORD=${OPENVAS_PASSWORD:-admin}
     volumes:
       - ./my_kali_data:/root/data
       - .:/workspace

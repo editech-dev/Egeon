@@ -8,6 +8,9 @@ services:
     image: bkimminich/juice-shop@sha256:73c53fbf442e8337b3ea3d98c7e8550308854701ebdfce4cc39768f36b75430e
     container_name: target_juiceshop
     profiles: ["targets"]
+    environment:
+      # Calibración iteración 1: heap-OOM crash-loop bajo ráfaga de escáneres
+      - NODE_OPTIONS=--max-old-space-size=384
     ports:
       - "127.0.0.1:3000:3000"
     networks:
@@ -18,13 +21,9 @@ services:
       options:
         max-size: "10m"
         max-file: "3"
-    healthcheck:
-      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 40s
-    mem_limit: 512m
+    # Distroless sin shell/node en PATH del exec — liveness por sonda externa
+    # (scripts/purple-smoke.sh INFRA-01), excepción documentada en regla compose.
+    mem_limit: 768m
     cpus: 1
 
   dvwa:
