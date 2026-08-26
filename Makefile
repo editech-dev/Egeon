@@ -86,6 +86,20 @@ purple-down: ## Detiene todo el ambiente púrpura (targets + MCP + OpenVAS)
 	$(MAKE) -s mcp-down
 	$(MAKE) -s scan-down
 
+sentinel-authorize: ## Registro de responsabilidad humana para corridas fuera del lab
+	./scripts/sentinel-authorize.sh
+
+sentinel-run: ## Auditoría automatizada contra SENTINEL_TARGETS (--auth <id> obligatorio)
+	@test -n "$(AUTH)" || { echo "Uso: make sentinel-run AUTH=<authorization_id>"; exit 2; }
+	./scripts/sentinel-run.sh --auth $(AUTH)
+
+sentinel-notify: ## Envía resumen por webhook (--run-date --auth)
+	./scripts/sentinel-notify.sh --run-date $(RUN_DATE) --auth $(AUTH)
+
+sentinel-cron-help: ## Muestra la línea de cron recomendada (evidencia local, jamás push)
+	@echo "# Ejemplo: diario 06:00 — escaneo+notificación automáticos, SIN git push"
+	@echo "0 6 * * * cd $(CURDIR) && ./scripts/sentinel-run.sh --auth <ID> >> reports/evidence/sentinel/cron.log 2>&1 && ./scripts/sentinel-notify.sh --run-date \$(date -u +\%F) --auth <ID> >> reports/evidence/sentinel/cron.log 2>&1"
+
 clean-cache: ## Limpia el build cache de Docker (recuperable, seguro)
 	docker builder prune -af
 

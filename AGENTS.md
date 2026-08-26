@@ -59,12 +59,17 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 ├── docs/
 │   ├── RUNBOOK.md             # Operational runbook (lifecycle, hygiene, recovery)
 │   ├── INTEGRATIONS.md        # Multi-harness compatibility matrix & verification guide
-│   └── MCP.md                 # Canonical MCP server registry (ports, status, sources)
+│   ├── MCP.md                 # Canonical MCP server registry (ports, status, sources)
+│   ├── SENTINEL.md            # Enterprise automated audit mode (authorization protocol)
+│   └── WALKTHROUGH.md         # Purple loop end-to-end lifecycle guide
 ├── scripts/
 │   ├── docker-audit.sh        # Monthly read-only resource audit
 │   ├── smoke-test.sh          # Validates 28 critical tools inside the container
 │   ├── check-agents.sh        # Validates agent/skill/rules wiring across harnesses
-│   └── check-mcp.sh           # Validates MCP wiring consistency across the 4 harnesses
+│   ├── check-mcp.sh           # Validates MCP wiring consistency across the 4 harnesses
+│   ├── scope-check.sh         # TARGETS_ALLOWLIST enforcement gate
+│   ├── purple-smoke.sh        # Deterministic INFRA-01 battlefield gate
+│   └── sentinel-*.sh          # Enterprise audit: authorize/run/notify (local evidence only)
 ├── scenarios/                 # Versioned purple-team test catalog (*.yaml, executed by purple-team-operator)
 ├── reports/                   # Dated audits and reports (see reports/README.md)
 └── .agents/                   # SINGLE SOURCE OF TRUTH for agents & skills

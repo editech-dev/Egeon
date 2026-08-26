@@ -41,6 +41,16 @@ make purple-down
 
 Resultado vivo: [informe 10/10 PASS](reports/2026-08-26-informe-pentest-lab.md) · guía: [docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)
 
+### Sentinel: auditoría empresarial automatizada (opcional)
+
+Gestión proactiva de vulnerabilidades sobre infraestructura real autorizada — escaneo programado, deduplicación de novedades y notificación webhook, con registro de responsabilidad humana por cada corrida:
+
+```bash
+make sentinel-authorize && make sentinel-run AUTH=<id>
+```
+
+Guía completa: [docs/SENTINEL.md](docs/SENTINEL.md)
+
 - **GUI Greenbone (GSA)**: https://localhost:9392 — credenciales de `.env`.
 - **Kali interactivo**: `make shell`.
 

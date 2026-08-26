@@ -63,6 +63,19 @@ make purple-down    # Teardown del ambiente púrpura
 
 Catálogo: `scenarios/*.yaml` (10 escenarios). Evidencia: `reports/evidence/`. Informe tipo: [`reports/2026-08-26-informe-pentest-lab.md`](../reports/2026-08-26-informe-pentest-lab.md). Guía completa: [WALKTHROUGH.md](WALKTHROUGH.md). Regla vinculante del ciclo: `.agents/rules/purple-loop.md`.
 
+## 4. Sentinel — auditoría empresarial automatizada
+
+Modo proactivo para infraestructura real autorizada (≤50 equipos): escaneo OpenVAS parametrizado → triage → delta → webhook. Toda corrida enlaza un registro de responsabilidad humana (nombre completo + cargo). **Ejecutar ≠ publicar**: los scripts jamás hacen git push; la evidencia aterriza local y publicarla es decisión humana manual.
+
+```bash
+make sentinel-authorize              # registro del responsable (1 vez por engagement)
+make sentinel-run AUTH=<id>          # auditoría contra SENTINEL_TARGETS (.env)
+make sentinel-notify RUN_DATE=<f> AUTH=<id>   # resumen por webhook
+make sentinel-cron-help              # línea de programación
+```
+
+Detalle y límites honestos → [SENTINEL.md](SENTINEL.md).
+
 ### Servidores MCP (capa agéntica, perfil `mcp`)
 
 Los servidores MCP corren contenedorizados exponiendo SSE en `127.0.0.1` — nunca arrancan solos:
