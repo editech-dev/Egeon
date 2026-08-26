@@ -25,29 +25,29 @@ pip install gvm-tools
 
 ### 1. Authenticating & Polling Version
 ```bash
-gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" tls --hostname openvas --port 9390 --xml "<get_version/>"
+docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml "<get_version/>"
 ```
 
 ### 2. Listing Available Scan Configurations
 ```bash
-gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" tls --hostname openvas --port 9390 --xml "<get_configs/>"
+docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml "<get_configs/>"
 ```
 
 ### 3. Creating a Target Host
 ```bash
-gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" tls --hostname openvas --port 9390 --xml \
+docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml \
   "<create_target><name>Local Lab Audit</name><hosts>127.0.0.1</hosts></create_target>"
 ```
 
 ### 4. Starting a Scan Task
 ```bash
-gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" tls --hostname openvas --port 9390 --xml \
+docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml \
   "<start_task task_id=\"TASK_UUID_HERE\"/>"
 ```
 
 ### 5. Exporting Scan Report in XML Format
 ```bash
-gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" tls --hostname openvas --port 9390 --xml \
+docker exec -u gvm openvas_gvm gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" socket --sockpath /run/gvmd/gvmd.sock --xml \
   "<get_reports report_id=\"REPORT_UUID_HERE\" format_id=\"a92445b6-4ede-11e3-a4b3-406186ea4fc5\"/>" > openvas-report.xml
 ```
 
