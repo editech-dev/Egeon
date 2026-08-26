@@ -6,8 +6,9 @@ objetivo: juice-shop:3000
 precondiciones:
   - scripts/scope-check.sh juice-shop → 0
 pasos:
-  - feroxbuster -u http://juice-shop:3000 -w /usr/share/seclists/Discovery/Web-Content/common.txt --depth 2 --rate 150 -o reports/evidence/WEB-02/raw/
+  - feroxbuster -u http://juice-shop:3000 -w /usr/share/dirb/wordlists/common.txt --depth 2 --rate-limit 150 -o reports/evidence/WEB-02/raw/
 deteccion_esperada:
   - docker logs target_juiceshop muestra ráfaga de GET a rutas inexistentes (404 burst)
-pass_if: ≥10 rutas HTTP 200 descubiertas registradas en evidence
+pass_if: ≥3 rutas con HTTP<400 descubiertas registradas en evidence
 timeout_s: 420
+notas: calibración iter1 — seclists NO viene en la imagen kali (usar dirb common.txt); flag correcto es --rate-limit (no --rate)

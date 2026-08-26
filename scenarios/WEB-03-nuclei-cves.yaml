@@ -6,10 +6,10 @@ objetivo: juice-shop:3000
 precondiciones:
   - scripts/scope-check.sh juice-shop → 0
 pasos:
-  - nuclei -u http://juice-shop:3000 -tags cve,exposure,misconfiguration -severity medium,high,critical -o reports/evidence/WEB-03/raw/nuclei.txt
+  - nuclei -u http://juice-shop:3000 -tags cve,exposure,misconfiguration -severity medium,high,critical -rl 15 -bs 5 -o reports/evidence/WEB-03/raw/nuclei.txt
   - convertir hallazgos a reports/findings/HALL-*.json conforme a schema.json
 deteccion_esperada:
-  - docker logs target_juiceshop registra las peticiones de plantillas nuclei
+  - docker logs target_juiceshop registra las peticiones de plantillas nuclei SIN crash del proceso node
 pass_if: ≥1 hallazgo severity>=medium emitido como JSON válido contra el schema
 timeout_s: 600
-notas: Juice Shop expone hallazgos estables de la familia exposure/misconfiguration; si nuclei no encuentra nada revisar actualización de plantillas (CALIBRATION)
+notas: calibración iter1 — throttling -rl 15 -bs 5 obligatorio; juice-shop OOM-hardened (NODE_OPTIONS heap 384m + mem 768m). Si aún no hay hallazgos medium+ con templates al día y sin crashes → CALIBRATION honesto listando lo encontrado
