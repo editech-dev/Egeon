@@ -52,6 +52,16 @@
       "description": "Agentic web vulnerability assessment - nuclei, sqlmap, ffuf, Burp via MCP tools or containerized CLI fallbacks.",
       "mode": "subagent",
       "prompt": "{file:.agents/agents/web-app-scanner.md}"
+    },
+    "purple-team-operator": {
+      "description": "Executes the versioned purple scenario catalog against authorized lab targets - coordinates red and blue agents with PASS/FAIL verdicts and evidence.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/purple-team-operator.md}"
+    },
+    "report-author": {
+      "description": "Transforms validated findings into the standard Spanish pentest report with remediation guidance and SLA roadmap.",
+      "mode": "subagent",
+      "prompt": "{file:.agents/agents/report-author.md}"
     }
   },
 

@@ -26,6 +26,8 @@ When a task matches a specialized domain, delegate via the Task tool
 | Metasploit exploitation | `.agents/agents/metasploit-exploiter.md` | `.agents/skills/metasploit-framework/SKILL.md` |
 | Atomic git commits | `.agents/agents/git-manager.md` | `.agents/skills/git-manager/SKILL.md` |
 | Web app scanning (nuclei/sqlmap/ffuf/Burp) | `.agents/agents/web-app-scanner.md` | `.agents/skills/web-app-scanner/SKILL.md` |
+| Purple scenario execution (attack+defense vs targets) | `.agents/agents/purple-team-operator.md` | `.agents/skills/purple-team-operator/SKILL.md` |
+| Standard pentest report writing | `.agents/agents/report-author.md` | `.agents/skills/report-author/SKILL.md` |
 
 For simple or single-domain questions, answer directly after reading the
 relevant files yourself instead of spawning a subagent.
@@ -44,6 +46,7 @@ a rule's `globs:`, read that rule first and treat it as binding:
 | `.agents/rules/docs-style.md` | root/docs/reports markdown |
 | `.agents/rules/git-discipline.md` | any commit work (description-triggered) |
 | `.agents/rules/mcp-wiring.md` | `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml` |
+| `.agents/rules/purple-loop.md` | `scenarios/*.yaml`, `scripts/purple-smoke.sh`, `reports/findings/*.json` |
 
 ### Operational reminders
 

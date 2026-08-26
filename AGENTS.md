@@ -65,11 +65,12 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 │   ├── smoke-test.sh          # Validates 28 critical tools inside the container
 │   ├── check-agents.sh        # Validates agent/skill/rules wiring across harnesses
 │   └── check-mcp.sh           # Validates MCP wiring consistency across the 4 harnesses
+├── scenarios/                 # Versioned purple-team test catalog (*.yaml, executed by purple-team-operator)
 ├── reports/                   # Dated audits and reports (see reports/README.md)
 └── .agents/                   # SINGLE SOURCE OF TRUTH for agents & skills
-    ├── agents/                # Flat subagent prompts (<name>.md) ×9
-    ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×9
-    └── rules/                 # Conditional domain constraints (<topic>.md) ×7, globs-triggered
+    ├── agents/                # Flat subagent prompts (<name>.md) ×11
+    ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×11
+    └── rules/                 # Conditional domain constraints (<topic>.md) ×8, globs-triggered
 ```
 
 ---
@@ -116,6 +117,8 @@ executing domain checks.
 | 7 | Metasploit Exploiter | [.agents/agents/metasploit-exploiter.md](.agents/agents/metasploit-exploiter.md) | [.agents/skills/metasploit-framework/SKILL.md](.agents/skills/metasploit-framework/SKILL.md) | Exploitation, msfvenom payloads, Meterpreter, pivoting |
 | 8 | Git Version Control Manager | [.agents/agents/git-manager.md](.agents/agents/git-manager.md) | [.agents/skills/git-manager/SKILL.md](.agents/skills/git-manager/SKILL.md) | Atomic conventional commits grouped by domain, no push |
 | 9 | Web Application Scanner | [.agents/agents/web-app-scanner.md](.agents/agents/web-app-scanner.md) | [.agents/skills/web-app-scanner/SKILL.md](.agents/skills/web-app-scanner/SKILL.md) | Nuclei/sqlmap/ffuf/Burp web assessments via MCP tools or CLI fallbacks |
+| 10 | Purple Team Operator | [.agents/agents/purple-team-operator.md](.agents/agents/purple-team-operator.md) | [.agents/skills/purple-team-operator/SKILL.md](.agents/skills/purple-team-operator/SKILL.md) | Executes versioned attack+defense scenario catalog against lab targets with PASS/FAIL evidence |
+| 11 | Report Author | [.agents/agents/report-author.md](.agents/agents/report-author.md) | [.agents/skills/report-author/SKILL.md](.agents/skills/report-author/SKILL.md) | Standard Spanish pentest reports: findings → remediation guidance → SLA roadmap |
 
 ---
 
