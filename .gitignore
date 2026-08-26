@@ -19,3 +19,6 @@
 !README.md
 !Dockerfile
 !docker-compose.yml
+
+# Registros de autorización con datos personales sin consentimiento público
+reports/authorizations/private/
