@@ -75,10 +75,15 @@ else
 fi
 
 echo "== Perfil compose aislado =="
-if grep -q 'profiles: \["mcp"\]' docker-compose.yml && [ "$(grep -c '127\.0\.0\.1:800' docker-compose.yml)" -ge 4 ]; then
-  ok "perfil mcp presente con puertos en 127.0.0.1"
+# Puertos activos en compose: nmap(8001), metasploit(8002), semgrep(8005).
+# openvas(8003) Tier-2 upstream-broken (comentado); nuclei(8004) reservado.
+if grep -q 'profiles: \["mcp"\]' docker-compose.yml && \
+   grep -q '127\.0\.0\.1:8001' docker-compose.yml && \
+   grep -q '127\.0\.0\.1:8002' docker-compose.yml && \
+   grep -q '127\.0\.0\.1:8005' docker-compose.yml; then
+  ok "perfil mcp presente con bindings activos en 127.0.0.1"
 else
-  fail "perfil mcp o bindings 127.0.0.1 incompletos en docker-compose.yml"
+  fail "bindings MCP esperados ausentes en docker-compose.yml"
 fi
 
 echo ""
