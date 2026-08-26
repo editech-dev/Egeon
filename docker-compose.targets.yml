@@ -1,0 +1,89 @@
+# Objetivos vulnerables del laboratorio púrpura.
+# Se fusiona con el compose principal: docker compose -f docker-compose.yml -f docker-compose.targets.yml
+# NUNCA arranca con `make up` — solo vía `make targets-up` (perfil targets).
+# Imágenes pinned por digest (ver reports/2026-08-25-digest-baseline.md).
+
+services:
+  juice-shop:
+    image: bkimminich/juice-shop@sha256:73c53fbf442e8337b3ea3d98c7e8550308854701ebdfce4cc39768f36b75430e
+    container_name: target_juiceshop
+    profiles: ["targets"]
+    ports:
+      - "127.0.0.1:3000:3000"
+    networks:
+      - target-net
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "node", "-e", "require('http').get('http://127.0.0.1:3000/',r=>process.exit(r.statusCode<500?0:1)).on('error',()=>process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    mem_limit: 512m
+    cpus: 1
+
+  dvwa:
+    image: ghcr.io/digininja/dvwa@sha256:38d8f4894c9ec064e42e43eaf423d55ad09a7f59cada82414217113db6129c3e
+    container_name: target_dvwa
+    profiles: ["targets"]
+    depends_on:
+      - dvwa-db
+    environment:
+      - DB_SERVER=dvwa-db
+      - DB_DATABASE=dvwa
+      - DB_USER=dvwa
+      - DB_PASSWORD=${DVWA_DB_PASSWORD:-p@ssw0rd}
+    ports:
+      - "127.0.0.1:8080:80"
+    networks:
+      - target-net
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'echo > /dev/tcp/127.0.0.1/80'"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 40s
+    mem_limit: 512m
+    cpus: 1
+
+  dvwa-db:
+    image: mariadb@sha256:2439dcd7d14010ecd1ff7a4e1c5abe8e208c34fe35290744deeeaac3569043c3
+    container_name: target_dvwa_db
+    profiles: ["targets"]
+    environment:
+      - MARIADB_ROOT_PASSWORD=${DVWA_DB_ROOT_PASSWORD:-r00tp@ssw0rd}
+      - MARIADB_DATABASE=dvwa
+      - MARIADB_USER=dvwa
+      - MARIADB_PASSWORD=${DVWA_DB_PASSWORD:-p@ssw0rd}
+    networks:
+      - target-net
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 20s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    mem_limit: 512m
+    cpus: 1
+
+networks:
+  target-net:
+    external: true
+    name: kali-docker-pentest-lab_target-net

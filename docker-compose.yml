@@ -13,6 +13,7 @@ services:
     working_dir: /workspace
     networks:
       - security-net
+      - target-net
     restart: unless-stopped
     logging:
       driver: json-file
@@ -74,6 +75,7 @@ services:
     command: ["msfrpcd", "-P", "${MSFRPC_PASSWORD:-msfrpc-lab}", "-S", "-a", "0.0.0.0", "-p", "55553", "-f"]
     networks:
       - security-net
+      - target-net
     restart: unless-stopped
     logging:
       driver: json-file
@@ -94,6 +96,7 @@ services:
       npx -y supergateway --stdio "npx -y @ebowwa/mcp-nmap" --outputTransport sse --port 8001'
     networks:
       - security-net
+      - target-net
     restart: unless-stopped
     logging:
       driver: json-file
@@ -108,14 +111,18 @@ services:
     container_name: mcp_metasploit
     profiles: ["mcp"]
     environment:
-      - MSF_SERVERNAME=msfrpcd
+      - MSF_SERVER=msfrpcd
       - MSF_PORT=55553
       - MSF_PASSWORD=${MSFRPC_PASSWORD:-msfrpc-lab}
+      - FASTMCP_HOST=0.0.0.0
+      - FASTMCP_PORT=8002
     ports:
       - "127.0.0.1:8002:8002"
+    # gc-metasploit expone SSE nativo (FastMCP/uvicorn); sin mcp-proxy.
     entrypoint: >
-      bash -lc 'pip install --no-cache-dir -q metasploit_mcp mcp-proxy &&
-      mcp-proxy --host 0.0.0.0 --port 8002 -- python -m metasploit_mcp'
+      bash -lc 'pip install --no-cache-dir -q "gc-metasploit" "mcp<2" &&
+      while ! python -c "import socket; socket.create_connection((\"msfrpcd\", 55553), 3)" 2>/dev/null; do sleep 5; done &&
+      python -m gc_metasploit.server'
     depends_on:
       - msfrpcd
     networks:
@@ -129,31 +136,36 @@ services:
     mem_limit: 512m
     cpus: 1
 
-  mcp-openvas:
-    image: python:3.12-slim
-    container_name: mcp_openvas
-    profiles: ["mcp"]
-    environment:
-      - GVM_HOST=openvas
-      - GVM_PORT=9390
-      - GVM_TLS=1
-      - GVM_USERNAME=${OPENVAS_USERNAME:-admin}
-      - GVM_PASSWORD=${OPENVAS_PASSWORD:-admin}
-    ports:
-      - "127.0.0.1:8003:8003"
-    entrypoint: >
-      bash -lc 'pip install --no-cache-dir -q "openvas-mcp @ git+https://github.com/CyberSecAuto-Labs/OpenVAS-MCP" mcp-proxy &&
-      mcp-proxy --host 0.0.0.0 --port 8003 -- python -m openvas_mcp'
-    networks:
-      - security-net
-    restart: unless-stopped
-    logging:
-      driver: json-file
-      options:
-        max-size: "10m"
-        max-file: "3"
-    mem_limit: 512m
-    cpus: 1
+  # Tier-2 runtime: el paquete upstream (CyberSecAuto-Labs/OpenVAS-MCP) resuelve
+  # conflictos no deterministas del SDK mcp (ResolutionImpossible contra mcp<2).
+  # El suite púrpura usa gvm-cli directo (OPS-01); este server queda pendiente upstream.
+  #
+  # mcp-openvas:
+  #   image: python:3.12-slim
+  #   container_name: mcp_openvas
+  #   profiles: ["mcp"]
+  #   environment:
+  #     - GVM_HOST=openvas
+  #     - GVM_PORT=9390
+  #     - GVM_TLS=1
+  #     - GVM_USERNAME=${OPENVAS_USERNAME:-admin}
+  #     - GVM_PASSWORD=${OPENVAS_PASSWORD:-admin}
+  #   ports:
+  #     - "127.0.0.1:8003:8003"
+  #   entrypoint: >
+  #     bash -lc 'apt-get update -qq && apt-get install -y -qq git >/dev/null &&
+  #     pip install --no-cache-dir -q "openvas-mcp @ git+https://github.com/CyberSecAuto-Labs/OpenVAS-MCP" "mcp<2" mcp-proxy &&
+  #     mcp-proxy --host 0.0.0.0 --port 8003 -- python -m openvas_mcp'
+  #   networks:
+  #     - security-net
+  #   restart: unless-stopped
+  #   logging:
+  #     driver: json-file
+  #     options:
+  #       max-size: "10m"
+  #       max-file: "3"
+  #   mem_limit: 512m
+  #   cpus: 1
 
   mcp-semgrep:
     image: python:3.12-slim
@@ -175,6 +187,8 @@ services:
 
 networks:
   security-net:
+    driver: bridge
+  target-net:
     driver: bridge
 
 volumes:
