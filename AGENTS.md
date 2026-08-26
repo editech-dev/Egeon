@@ -25,16 +25,25 @@ These rules are binding for any AI agent or human operating in this repository.
 Use the Makefile as the single operations interface:
 
 ```bash
-make up          # start Kali environment (default service)
-make shell       # interactive shell inside Kali
-make down        # stop and remove project containers
-make scan-up     # start OpenVAS on demand (profile scanner)
-make sync-feed   # manual Greenbone NVT feed sync
-make audit       # read-only disk/resource audit
-make lint        # hadolint against our own Dockerfile
-make smoke-test  # verify 28 critical tools inside the running container
-make clean-cache # prune Docker build cache
+make up           # start Kali environment (default service)
+make shell        # interactive shell inside Kali
+make down         # stop and remove project containers
+make scan-up      # start OpenVAS on demand (profile scanner)
+make sync-feed    # manual Greenbone NVT feed sync
+make audit        # read-only disk/resource audit
+make lint         # hadolint against our own Dockerfile
+make smoke-test   # verify 28 critical tools inside the running container
+make targets-up   # vulnerable lab targets on demand (profile targets)
+make purple-up    # full purple environment: kali+openvas+mcp+targets
+make purple-quick # deterministic INFRA-01 gate before any agentic run
+make check-agents # validate agents/skills/rules wiring
+make check-mcp    # validate MCP wiring consistency
+make mcp-up       # MCP servers on demand (profile mcp)
+make clean-cache  # prune Docker build cache
 ```
+
+Enterprise mode (requires human authorization registry — see docs/SENTINEL.md):
+`make sentinel-authorize` · `make sentinel-run AUTH=<id>` · `make sentinel-notify`.
 
 ### 4. Change validation
 After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make smoke-test` and report results before considering the task complete.
@@ -75,7 +84,7 @@ After ANY change to `Dockerfile` or `docker-compose.yml`: run `make lint && make
 └── .agents/                   # SINGLE SOURCE OF TRUTH for agents & skills
     ├── agents/                # Flat subagent prompts (<name>.md) ×11
     ├── skills/                # Extended technical skill manuals (<name>/SKILL.md) ×11
-    └── rules/                 # Conditional domain constraints (<topic>.md) ×8, globs-triggered
+    └── rules/                 # Conditional domain constraints (<topic>.md) ×9, globs-triggered
 ```
 
 ---

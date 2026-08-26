@@ -21,7 +21,7 @@ Containers bind exclusively to `127.0.0.1`. Nothing starts with `make up`.
 |---|---|---|---|---|---|
 | `nmap` | 8001 | SSE (supergateway) | nmap-scanner | `@ebowwa/mcp-nmap` in node:22 container (nmap installed at boot) | Wired, OFF |
 | `metasploit` | 8002 | SSE (mcp-proxy) | metasploit-exploiter | `metasploit_mcp` (pip) → msfrpcd reusing lab kali image | Wired, OFF |
-| `openvas` | 8003 | SSE (mcp-proxy) | openvas-scanner-manager | CyberSecAuto-Labs/OpenVAS-MCP via GMP/TLS → `openvas_gvm:9390`. Requires `make scan-up` first | Wired, OFF |
+| `openvas` | 8003 | SSE (mcp-proxy) | openvas-scanner-manager | CyberSecAuto-Labs/OpenVAS-MCP via GMP → `openvas_gvm` (unix socket). Requires `make scan-up` first | **Tier-2 parked**: upstream SDK conflicts (mcp 1.x/2.x ResolutionImpossible); service commented out in compose; purple suite uses gvm-cli directly |
 | `semgrep` | 8005 | SSE (mcp-proxy) | cicd-sast-sca-auditor | official `semgrep-mcp` (pip) | Wired, OFF |
 | `nuclei` | 8004 | SSE (supergateway) | web-app-scanner | FuzzingLabs nuclei-mcp + nuclei binary | Tier-2: config reserved, service template pending first verification |
 | `burp` | — | stdio→Burp Pro extension | web-app-scanner | PortSwigger official `mcp-server` | Catalog-only: requires Burp Pro running on a desktop |

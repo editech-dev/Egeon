@@ -63,28 +63,36 @@ Guía completa: [docs/SENTINEL.md](docs/SENTINEL.md)
 ├── AGENTS.md                  # Instrucciones maestras para agentes de IA (en inglés)
 ├── agents.md                  # Alias a AGENTS.md
 ├── CLAUDE.md                  # Puente Claude Code (@AGENTS.md, sin duplicación)
+├── SECURITY.md                # Contexto de publicación y política de uso responsable
 ├── README.md                  # Este documento (humanos, español)
-├── Makefile                   # Interfaz única de operaciones (up/down/scan/audit...)
+├── Makefile                   # Interfaz única de operaciones (up/purple/sentinel/audit...)
 ├── Dockerfile                 # Entorno Kali robustecido (build multietapa, kali-tools-*, móvil)
-├── docker-compose.yml         # Orquestación: kali-custom + openvas (perfil scanner)
+├── docker-compose.yml         # Ambiente productivo: kali-custom + openvas + MCP (perfiles)
+├── docker-compose.targets.yml # Ambiente de pruebas: juice-shop + dvwa (perfil targets)
 ├── .dockerignore              # Contexto de build mínimo
 ├── .env.example               # Plantilla de credenciales (.env va ignorado por git)
 ├── opencode.json              # Config del harness OpenCode
 ├── .mcp.json                  # Servidores MCP project-scope (Claude Code; SSE, perfil mcp)
+├── scenarios/                 # Catálogo púrpura versionado (10 escenarios *.yaml)
 ├── docs/
 │   ├── RUNBOOK.md             # Manual operativo: ciclo de vida, higiene, recuperación
 │   ├── INTEGRATIONS.md        # Compatibilidad multi-harness (OpenCode/Antigravity/Codex/Claude)
-│   └── MCP.md                 # Registro canónico de servidores MCP (puertos, estado, fuentes)
+│   ├── MCP.md                 # Registro canónico de servidores MCP (puertos, estado, fuentes)
+│   ├── SENTINEL.md            # Auditoría empresarial automatizada (+ protocolo de autorización)
+│   └── WALKTHROUGH.md         # Guía del loop púrpura de punta a punta
 ├── scripts/
 │   ├── docker-audit.sh        # Auditoría mensual de recursos (solo lectura)
 │   ├── smoke-test.sh          # Valida las 28 herramientas críticas en el contenedor
 │   ├── check-agents.sh        # Valida el wiring de agentes/skills de los 4 harnesses
-│   └── check-mcp.sh           # Valida consistencia MCP entre los 4 harnesses
-├── reports/                   # Reportes y auditorías fechadas (ver reports/README.md)
+│   ├── check-mcp.sh           # Valida consistencia MCP entre los 4 harnesses
+│   ├── scope-check.sh         # Cerrojo TARGETS_ALLOWLIST para pruebas activas
+│   ├── purple-smoke.sh        # Gate determinista INFRA-01 del loop púrpura
+│   └── sentinel-*.sh          # Modo empresarial: authorize/run/notify (evidencia local)
+├── reports/                   # Informes, evidencias y hallazgos (ver reports/README.md)
 └── .agents/                   # FUENTE ÚNICA DE VERDAD (agentes planos + skills)
-    ├── agents/*.md            # Prompts de 9 subagentes (formato plano nativo Antigravity)
+    ├── agents/*.md            # Prompts de 11 subagentes (formato plano nativo Antigravity)
     ├── skills/*/SKILL.md      # Manuales técnicos detallados por dominio
-    └── rules/*.md             # 7 reglas condicionales por contexto (globs-triggered)
+    └── rules/*.md             # 9 reglas condicionales por contexto (globs-triggered)
 ```
 
 ---
@@ -118,10 +126,10 @@ docker compose exec kali-custom trivy fs /workspace
 # Validar integridad de la imagen (28 herramientas)
 make smoke-test
 
-# Consulta GMP a OpenVAS desde Kali (con scan-up activo)
-docker compose exec kali-custom gvm-cli \
-  --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" \
-  tls --hostname openvas --port 9390 --xml "<get_version/>"
+# Consulta GMP a OpenVAS (con scan-up activo; esta imagen usa socket unix)
+docker exec -u gvm openvas_gvm sh -c \
+  'gvm-cli --gmp-username "$USERNAME" --gmp-password "$PASSWORD" \
+   socket --sockpath /run/gvmd/gvmd.sock --xml "<get_version/>"'
 ```
 
 ---
@@ -143,27 +151,32 @@ Este lab implementó salvaguardas tras detectar un crecimiento anómalo históri
 
 ## Subagentes disponibles
 
-Definidos en `.agents/agents/*/agent.md` con sus manuales en `.agents/skills/*/SKILL.md`:
+Definidos como prompts planos en `.agents/agents/<name>.md` con manuales en `.agents/skills/<name>/SKILL.md`:
 
 | Subagente | Dominio |
 | :--- | :--- |
-| [container-hardening-auditor](.agents/agents/container-hardening-auditor/agent.md) | Audita Dockerfiles/compose contra CIS Benchmarks y privilegios. |
-| [cicd-sast-sca-auditor](.agents/agents/cicd-sast-sca-auditor/agent.md) | SAST, SCA, SBOM y workflows CI/CD. |
-| [vulnerability-triage-manager](.agents/agents/vulnerability-triage-manager/agent.md) | Priorización CVSS v3.1/v4.0, EPSS, CISA KEV. |
-| [siem-log-analyzer](.agents/agents/siem-log-analyzer/agent.md) | Análisis auth.log/syslog/Docker/web para anomalías. |
-| [openvas-scanner-manager](.agents/agents/openvas-scanner-manager/agent.md) | Orquesta escaneos Greenbone vía gvm-cli/GMP-TLS. |
-| [nmap-scanner](.agents/agents/nmap-scanner/agent.md) | Reconocimiento, puertos, servicios/SO y NSE. |
-| [metasploit-exploiter](.agents/agents/metasploit-exploiter/agent.md) | Explotación, msfvenom, Meterpreter, pivoting. |
-| [git-manager](.agents/agents/git-manager/agent.md) | Commits atómicos convencionales por dominio. |
+| [container-hardening-auditor](.agents/agents/container-hardening-auditor.md) | Audita Dockerfiles/compose contra CIS Benchmarks y privilegios. |
+| [cicd-sast-sca-auditor](.agents/agents/cicd-sast-sca-auditor.md) | SAST, SCA, SBOM y workflows CI/CD. |
+| [vulnerability-triage-manager](.agents/agents/vulnerability-triage-manager.md) | Priorización CVSS v3.1/v4.0, EPSS, CISA KEV. |
+| [siem-log-analyzer](.agents/agents/siem-log-analyzer.md) | Análisis auth.log/syslog/Docker/web para anomalías. |
+| [openvas-scanner-manager](.agents/agents/openvas-scanner-manager.md) | Orquesta escaneos Greenbone vía GMP socket unix. |
+| [nmap-scanner](.agents/agents/nmap-scanner.md) | Reconocimiento, puertos, servicios/SO y NSE. |
+| [metasploit-exploiter](.agents/agents/metasploit-exploiter.md) | Explotación, msfvenom, Meterpreter, pivoting. |
+| [git-manager](.agents/agents/git-manager.md) | Commits atómicos convencionales por dominio. |
+| [web-app-scanner](.agents/agents/web-app-scanner.md) | Nuclei/sqlmap/ffuf/Burp vía MCP o fallbacks CLI. |
+| [purple-team-operator](.agents/agents/purple-team-operator.md) | Ejecuta el catálogo ataque+defensa con veredictos PASS/FAIL. |
+| [report-author](.agents/agents/report-author.md) | Informe estándar español: hallazgos → remediación → SLA. |
 
 ---
 
 ## Documentación operativa
 
 - **[docs/RUNBOOK.md](docs/RUNBOOK.md)** — ciclo de vida completo: operación diaria, escaneo bajo demanda, higiene de disco, respaldos y recuperación ante desastre.
+- **[docs/WALKTHROUGH.md](docs/WALKTHROUGH.md)** — el loop púrpura de punta a punta, con la historia real de sus iteraciones.
+- **[docs/SENTINEL.md](docs/SENTINEL.md)** — modo empresarial automatizado con protocolo de autorización humana.
 - **[docs/INTEGRATIONS.md](docs/INTEGRATIONS.md)** — compatibilidad con OpenCode, Antigravity CLI, Codex y Claude Code desde una fuente única.
 - **[AGENTS.md](AGENTS.md)** — reglas operativas y guardrails para agentes de IA.
-- **[reports/](reports/README.md)** — historial de auditorías de disco e informes.
+- **[reports/](reports/README.md)** — informes fechados, evidencias, hallazgos estructurados y registros de autorización.
 
 ---
 
@@ -171,7 +184,7 @@ Definidos en `.agents/agents/*/agent.md` con sus manuales en `.agents/skills/*/S
 
 **Editech**
 
-- GitHub: [github.com/editech](https://github.com/editech)
+- GitHub: [github.com/editech-dev](https://github.com/editech-dev)
 - Web: [editech.dev](https://editech.dev)
 - Licencia: [MIT](LICENSE)
 

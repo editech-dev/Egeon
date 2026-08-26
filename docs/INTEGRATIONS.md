@@ -48,6 +48,8 @@ AGENTS.md constitution and the skills manuals:
 | `docs-style.md` | root/docs/reports markdown |
 | `git-discipline.md` | description-triggered (no globs by design) |
 | `mcp-wiring.md` | `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml` |
+| `purple-loop.md` | `scenarios/*.yaml`, `scripts/purple-smoke.sh`, `reports/findings/*.json` |
+| `sentinel-wiring.md` | `scripts/sentinel-*.sh`, `.env.example` |
 
 Per-harness behavior:
 

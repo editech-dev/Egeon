@@ -98,7 +98,7 @@ gvm-cli --gmp-username "$OPENVAS_USERNAME" --gmp-password "$OPENVAS_PASSWORD" \
 
 ---
 
-## 4. Higiene de disco y monitoreo
+## 5. Higiene de disco y monitoreo
 
 Histórico: este proyecto llegó a acumular **63GB anómalos** (volumen OpenVAS en auto-sync + build cache residual). Las salvaguardas actuales:
 
@@ -113,7 +113,7 @@ Histórico: este proyecto llegó a acumular **63GB anómalos** (volumen OpenVAS 
 
 ---
 
-## 5. Validación de la imagen
+## 6. Validación de la imagen
 
 ```bash
 make lint         # hadolint sobre nuestro propio Dockerfile
@@ -125,7 +125,7 @@ Nota: Kali sustituyó `gobuster` por `feroxbuster` como fuzzer por defecto en `k
 
 ---
 
-## 6. Respaldos
+## 7. Respaldos
 
 Contenido a preservar (todo vive en el repo/host, no en contenedores):
 
@@ -139,7 +139,7 @@ tar czf lab-backup-$(date +%F).tgz my_kali_data reports evidence recon triage .e
 
 ---
 
-## 7. Recuperación ante desastre
+## 8. Recuperación ante desastre
 
 ### 7.1 Imagen corrupta o herramientas ausentes (smoke test falla)
 ```bash
@@ -170,7 +170,7 @@ docker system df -v   # detalle completo global (referencia)
 
 ---
 
-## 8. Convenciones
+## 9. Convenciones
 
 - Reportes y auditorías → `reports/YYYY-MM-DD-<tema>.md` (ver `reports/README.md`)
 - Reglas condicionales de dominio → `.agents/rules/*.md` (activación por globs; ver `docs/INTEGRATIONS.md`)

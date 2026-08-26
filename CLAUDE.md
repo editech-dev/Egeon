@@ -47,6 +47,7 @@ a rule's `globs:`, read that rule first and treat it as binding:
 | `.agents/rules/git-discipline.md` | any commit work (description-triggered) |
 | `.agents/rules/mcp-wiring.md` | `.mcp.json`, `.agents/mcp_config.json`, `.codex/config.toml` |
 | `.agents/rules/purple-loop.md` | `scenarios/*.yaml`, `scripts/purple-smoke.sh`, `reports/findings/*.json` |
+| `.agents/rules/sentinel-wiring.md` | `scripts/sentinel-*.sh`, `.env.example` |
 
 ### Operational reminders
 
