@@ -1,4 +1,4 @@
-# Defensive Security AI Agent System (`AGENTS.md`)
+# Egeón — Defensive Security AI Agent System (`AGENTS.md`)
 
 Welcome to the **Defensive Security AI Agent System** for containerized environments, static code auditing, vulnerability management, and security log analysis.
 

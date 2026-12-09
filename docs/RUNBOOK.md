@@ -1,4 +1,4 @@
-# Runbook Operativo — kali-docker-pentest-lab
+# Runbook Operativo — Egeón
 
 Manual operativo compartido para **humanos y agentes de IA**. Describe el ciclo de vida completo del laboratorio: operación diaria, escaneo bajo demanda, higiene de disco, respaldos y recuperación ante desastre.
 

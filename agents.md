@@ -1,4 +1,4 @@
-# Defensive Security AI Agent System (`agents.md`)
+# Egeón — Defensive Security AI Agent System (`agents.md`)
 
 *Note: This is an alias for [AGENTS.md](AGENTS.md).*
 
